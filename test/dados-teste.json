@@ -1,0 +1,130 @@
+{
+ "blocos": [
+  {
+   "id": "expediente",
+   "ini": "08:00",
+   "fim": "17:00",
+   "titulo": "Expediente",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "almoco",
+   "ini": "12:00",
+   "fim": "13:00",
+   "titulo": "Almoço",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tipo": "pausa"
+  }
+ ],
+ "dias": {},
+ "habitos": [],
+ "notas": {},
+ "ideias": [
+  {
+   "id": "i1",
+   "texto": "Ideia de exemplo",
+   "nota": "",
+   "status": "nova",
+   "criada": "2026-11-25"
+  }
+ ],
+ "ritmo": {
+  "remedio": "08:00",
+  "inicio": 60,
+  "pico": 180,
+  "almoco": "12:00",
+  "almocoFim": "13:00"
+ },
+ "tarefas": [
+  {
+   "id": "t0",
+   "titulo": "Demanda de exemplo A",
+   "prio": "alta",
+   "prazo": "2026-11-27",
+   "feita": false,
+   "criada": "2026-11-24",
+   "min": 60,
+   "energia": "leve",
+   "periodo": "pico",
+   "ord": 0,
+   "foco": "2026-11-26"
+  },
+  {
+   "id": "t1",
+   "titulo": "Demanda de exemplo B",
+   "prio": "media",
+   "prazo": "2026-11-27",
+   "feita": false,
+   "criada": "2026-11-24",
+   "min": 60,
+   "energia": "foco",
+   "periodo": "pico",
+   "ord": 1
+  },
+  {
+   "id": "t2",
+   "titulo": "Demanda de exemplo C",
+   "prio": "media",
+   "prazo": "2026-11-27",
+   "feita": true,
+   "criada": "2026-11-24",
+   "min": 60,
+   "energia": "leve",
+   "periodo": "pico",
+   "ord": 2,
+   "foco": "2026-11-25",
+   "feitaEm": "2026-11-27T15:00:00.000Z"
+  },
+  {
+   "id": "t3",
+   "titulo": "Demanda de exemplo D",
+   "prio": "baixa",
+   "prazo": "2026-11-27",
+   "feita": false,
+   "criada": "2026-11-24",
+   "min": 60,
+   "energia": "foco",
+   "periodo": "pico",
+   "ord": 3,
+   "foco": "2026-11-27"
+  },
+  {
+   "id": "t4",
+   "titulo": "Demanda de exemplo E",
+   "prio": "alta",
+   "prazo": "2026-11-27",
+   "feita": true,
+   "criada": "2026-11-24",
+   "min": 60,
+   "energia": "leve",
+   "periodo": "pico",
+   "ord": 4,
+   "foco": "2026-11-24",
+   "feitaEm": "2026-11-26T15:00:00.000Z"
+  },
+  {
+   "id": "t5",
+   "titulo": "Demanda de exemplo F",
+   "prio": "media",
+   "prazo": "2026-11-27",
+   "feita": false,
+   "criada": "2026-11-24",
+   "min": 60,
+   "energia": "foco",
+   "periodo": "pico",
+   "ord": 5
+  }
+ ]
+}
