@@ -70,3 +70,50 @@ test('token inválido mostra o login com mensagem clara', async () => {
   assert.strictEqual(w.document.querySelector('#login').hidden, false);
   assert.match(w.document.querySelector('#status').textContent, /token/i);
 });
+
+test('conteúdo: calendário, ideia vira post, tarefa vinculada e privacidade', async () => {
+  const srv = novo(); const w = ab(srv, TOKEN); await espera(150); const d = w.document;
+  assert.deepStrictEqual(w.erros, []);
+  d.querySelector('[data-view="conteudo"]').click();
+  assert.strictEqual(d.querySelector('#conteudo').hidden, false);
+  assert.ok(d.querySelectorAll('#cbody .cday').length >= 28);
+  const n0 = new Date(); const hj = `${n0.getFullYear()}-${String(n0.getMonth()+1).padStart(2,'0')}-${String(n0.getDate()).padStart(2,'0')}`;
+  d.querySelector(`#cbody [data-pnew="${hj}"]`).click();
+  assert.strictEqual(d.querySelector('#pdrawer').hidden, false);
+  const tit = d.querySelector('#pdbody [data-pf="titulo"]'); tit.value = 'Carrossel teste'; tit.dispatchEvent(new w.Event('input', { bubbles: true }));
+  d.querySelector('#pdbody [data-prede="ig"]').click();
+  d.querySelector('#pdbody [data-prede="li"]').click();
+  const pid = w.eval('__rotina.postId');
+  assert.strictEqual(w.eval(`JSON.stringify(__rotina.S.posts.find(p=>p.id==='${pid}').redes)`), '["ig","li"]');
+  d.querySelector(`#pdbody [data-ptask="${pid}"]`).click();
+  const tid = w.eval(`__rotina.S.posts.find(p=>p.id==='${pid}').tarefa`); assert.ok(tid);
+  assert.match(w.eval(`__rotina.S.tarefas.find(t=>t.id==='${tid}').titulo`), /Produzir post: Carrossel teste \(Instagram, LinkedIn\)/);
+  d.querySelector('[data-pdclose]').click(); assert.strictEqual(w.eval('__rotina.S.posts.length'), 1);
+  assert.match(d.querySelector(`#cbody [data-cday="${hj}"]`).textContent, /Carrossel teste/);
+  d.querySelector('[data-cv="lista"]').click(); assert.match(d.querySelector('#cbody').textContent, /Carrossel teste/);
+  // ideia vira post
+  d.querySelector('[data-view="hoje"]').click();
+  assert.match(d.querySelector('#hjposts').textContent, /Carrossel teste/);
+  d.querySelector('#itx').value = 'Post semanal: Reels sobre furtos (Instagram, reels)'; d.querySelector('#fi').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
+  const iid = w.eval('__rotina.S.ideias[__rotina.S.ideias.length-1].id');
+  d.querySelector(`[data-ipost="${iid}"]`).click();
+  assert.strictEqual(w.eval('__rotina.view'), 'conteudo');
+  const np = JSON.parse(w.eval(`JSON.stringify(__rotina.S.posts.find(p=>p.ideia==='${iid}'))`));
+  assert.strictEqual(np.titulo, 'Reels sobre furtos'); assert.deepStrictEqual(np.redes, ['ig']); assert.strictEqual(np.formato, 'Reels');
+  assert.match(d.querySelector('.ctray').textContent, /Reels sobre furtos/);
+  await espera(2200);
+  const priv = srv.ler('rotina-dados/dados.json@main'); assert.strictEqual(priv.posts.length, 2);
+  const pub = srv.ler('rotina/publico.json@dados'); assert.strictEqual(pub.posts, undefined);
+  assert.ok(!JSON.stringify(pub).includes('Reels sobre furtos'));
+  assert.deepStrictEqual(w.erros, []);
+  const v = ab(srv, null); await espera(150);
+  assert.strictEqual(v.getComputedStyle(v.document.querySelector('[data-view="conteudo"]')).display, 'none');
+});
+
+test('post vazio some ao fechar', async () => {
+  const srv = novo(); const w = ab(srv, TOKEN); await espera(150); const d = w.document;
+  d.querySelector('[data-view="conteudo"]').click(); d.querySelector('#conteudo [data-pnew=""]').click();
+  assert.strictEqual(w.eval('__rotina.S.posts.length'), 1);
+  d.querySelector('[data-pdclose]').click();
+  assert.strictEqual(w.eval('__rotina.S.posts.length'), 0);
+});

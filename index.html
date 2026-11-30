@@ -272,6 +272,50 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
 .nw{animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @keyframes pop{from{transform:translateY(-1px) rotate(-45deg) scale(.3)}}
+/* Conteúdo: calendário de posts */
+#pdrawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);z-index:16;display:flex;flex-direction:column}
+#pdbody{padding:14px 18px 30px;overflow-y:auto;display:grid;gap:12px}
+#pdbody label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+#pdbody input,#pdbody select,#pdbody textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;width:100%}
+#pdbody textarea{min-height:120px;resize:vertical}
+#pdbody .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rsel{display:flex;flex-wrap:wrap;gap:6px}
+.rb{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:0 12px;min-height:36px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.rb i{width:10px;height:10px;border-radius:50%;background:var(--rc)}
+.rb.on{background:var(--rc);border-color:var(--rc);color:#fff}.rb.on i{background:#fff}
+.plink{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plink a{color:var(--lavink)}
+.cnav{display:flex;align-items:center;gap:6px}.cnav b{font-size:18px;min-width:9.5em;text-align:center}
+.cnav .ico{font-size:22px;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cwd{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;padding:0 4px}
+.cday{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:118px;padding:6px;display:flex;flex-direction:column;gap:4px;position:relative}
+.cday.out{opacity:.45}.cday.hj{border-color:var(--sun);box-shadow:0 0 0 2px color-mix(in srgb,var(--sun) 35%,transparent)}
+.cday.ov{background:var(--c-foco)}
+.cday .cn{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.cday .cadd{border:0;background:none;color:var(--mute);font-size:18px;min-width:32px;min-height:28px;border-radius:8px}
+.cday .cadd:hover{background:var(--soft);color:var(--ink)}
+.pch{border:0;text-align:left;background:var(--soft);border-left:4px solid var(--rc,#a5a7b4);border-radius:8px;padding:4px 6px;font-size:12px;line-height:1.25;color:var(--ink);cursor:grab;display:grid;gap:1px;width:100%}
+.pch b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pch span{color:var(--mute);font-weight:600;display:flex;gap:4px;align-items:center;overflow:hidden;white-space:nowrap}
+.pch .sd{width:8px;height:8px;border-radius:50%;flex:none}
+.pch.pub{opacity:.6}.pch.pub b{text-decoration:line-through}
+.ctray{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctray .pch{width:auto;max-width:240px}
+.ctray>span{font-size:13px;font-weight:700;color:var(--mute);margin-right:4px}
+.ckp{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.ckp .kpi{flex:1 1 150px}.ckp .kpi b{font-size:28px}
+.rcount{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.rcount span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.rcount i{width:9px;height:9px;border-radius:50%;background:var(--rc)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border-radius:16px;overflow:hidden}
+.ctab th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--mute);padding:10px;border-bottom:1px solid var(--line)}
+.ctab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab tr[data-pop]{cursor:pointer}.ctab tr[data-pop]:hover td{background:var(--soft)}
+.spill{display:inline-block;border-radius:99px;padding:2px 10px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.hjp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--c-fixo);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:600;font-size:15px}
+.ro [data-view="conteudo"]{display:none!important}
+@media(max-width:700px){#cfil{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#cfil>*{flex:none}.ckp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ckp .kpi{padding:8px;border-radius:12px}.ckp .kpi b{font-size:20px}.ckp .kpi span{font-size:11px;line-height:1.2}.ckp .kpi small{display:none}.cday .cadd{display:none}.cday{cursor:pointer}.ctab thead{display:none}.ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}.ctab tr{border-bottom:1px solid var(--line);padding:6px 0}.ctab td{border:0;padding:2px 12px}.cgrid{gap:3px}.cday{min-height:78px;padding:4px;border-radius:10px}.pch{font-size:11px;padding:3px 4px}.pch span{display:none}.cwd{font-size:10px;padding:0}.cnav b{min-width:0;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.it{grid-template-columns:2.9em minmax(0,1fr);gap:6px}.tm{font-size:13px}.pill{flex-wrap:wrap}.pill .acts{width:100%;justify-content:flex-start}}
 </style>
@@ -284,7 +328,7 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
       <div><h1 id="greet">Olá, Tayná</h1><p class="sub" id="date"></p></div>
       <div class="mood" id="mood"></div>
     </div>
-    <nav class="views" aria-label="Telas"><button data-view="hoje" class="on">📅 Meu dia</button><button data-view="quadro">📋 Quadro de demandas</button><button data-view="painel">📊 Painel</button><button class="navbell" id="bbell" type="button">🔕 Avisos</button></nav>
+    <nav class="views" aria-label="Telas"><button data-view="hoje" class="on">📅 Meu dia</button><button data-view="quadro">📋 Quadro de demandas</button><button data-view="painel">📊 Painel</button><button data-view="conteudo">🗓️ Conteúdo</button><button class="navbell" id="bbell" type="button">🔕 Avisos</button></nav>
     <section class="now" id="now"></section>
       <section class="card" id="focard" style="margin-top:14px">
         <h2>Foco <small id="fsub">timer</small></h2>
@@ -315,6 +359,12 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
 <section class="band" id="painel" hidden>
   <div class="in"><div class="btop"><h2 style="margin:0">Painel</h2><p class="hint" style="margin:0">Sua semana e seu mês em números.</p></div><div id="pbody"></div></div>
 </section>
+<section class="band" id="conteudo" hidden>
+  <div class="in"><div class="btop"><h2 style="margin:0">Conteúdo</h2><div class="cnav"><button class="ico" data-cm="-1" aria-label="Mês anterior">‹</button><b id="cmes"></b><button class="ico" data-cm="1" aria-label="Próximo mês">›</button><button class="btn ghost" data-cm="0">Este mês</button></div><div class="tabs" id="cvt" style="margin:0"><button class="tab" data-cv="cal">Calendário</button><button class="tab" data-cv="lista">Lista</button></div><button class="btn" data-pnew="">+ Novo post</button></div>
+  <div class="tabs" id="cfil"></div><div id="ckpi"></div><div id="cbody"></div>
+  <p class="hint">Toque no + de um dia para planejar um post nele (no celular, toque no próprio dia). No computador, arraste os posts entre os dias para reorganizar. Ideias da aba 💡 viram post com o botão → Post.</p></div>
+</section>
+<aside id="pdrawer" hidden aria-label="Detalhes do post"><div class="dhead"><b id="pdtitle">Post</b><button class="ico" data-pdclose="1" aria-label="Fechar">✕</button></div><div id="pdbody"></div></aside>
 <aside id="drawer" hidden aria-label="Detalhes da demanda"><div class="dhead"><b id="dtitle"></b><button class="ico" data-drclose="1" aria-label="Fechar">✕</button></div><div id="dbody"></div></aside>
 <div id="pop" hidden role="menu"></div>
 <main class="band" id="mainhoje">
@@ -322,7 +372,7 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
     <div class="col">
       <section class="card">
         <h2>Meu dia <button class="btn ai" id="aiplan" hidden>✨ Organizar com IA</button></h2>
-        <div id="replan"></div>
+        <div id="replan"></div><div id="hjposts"></div>
         <div class="tabs" id="dtabs"></div>
         <p class="sum" id="dsum"></p>
         <ul class="tl" id="tl"></ul>
@@ -424,7 +474,7 @@ const EST={
  dispersa:{n:'Dispersa',e:'🌪️',gap:5,lim:4,min:15,solo:true,tip:'Uma coisa de cada vez. Mostro só o agora e o próximo, com sessões de 15 min.'},
  agitada:{n:'Agitada',e:'⚡',gap:5,move:true,lim:6,min:15,tip:'Energia inquieta: comece por algo rápido e prático, e se mexa nas pausas.'},
  cansada:{n:'Cansada',e:'😴',gap:15,lim:4,min:25,tip:'Dia de ir com calma. Faça o essencial e o que é leve; o resto pode esperar, sem culpa.'}};
-let S={ideias:[],blocos:[],tarefas:[],habitos:[],dias:{},ritmo:{},notas:{},recorrentes:[],areas:[]};
+let S={posts:[],ideias:[],blocos:[],tarefas:[],habitos:[],dias:{},ritmo:{},notas:{},recorrentes:[],areas:[]};
 let editTime=null,ifil='abertas',iopen=new Set(),ibusy=new Set(),owner=true,refN=null,notas={},ntimer=null,ref=null,sample=null,writing=false,dirty=false,pend=false,timer=null,filtro='iniciar',openMon=null,undo=null,editId=null,editTask=null,novo=null,selDays=[1,2,3,4,5],planDay=null,expand=new Set(),showAll=false,showDay=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -439,7 +489,7 @@ const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return
 const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60+n.getSeconds()/3600};
 const status=t=>{$('#status').textContent=t};
 const AREAS0=[{id:'conteudo',n:'Conteúdo',c:'#e2445c'},{id:'video',n:'Vídeo',c:'#a25ddc'},{id:'ml',n:'Mercado Livre',c:'#fdab3d'},{id:'crm',n:'CRM/RevOps',c:'#0086c0'},{id:'eventos',n:'Eventos',c:'#00c875'},{id:'site',n:'Site',c:'#579bfc'},{id:'gestao',n:'Gestão',c:'#784bd1'}];
-const norm=d=>({notas:d&&typeof d.notas==='object'&&d.notas&&!Array.isArray(d.notas)?d.notas:{},recorrentes:Array.isArray(d?.recorrentes)?d.recorrentes:[],areas:Array.isArray(d?.areas)&&d.areas.length?d.areas:AREAS0.map(x=>({...x})),ideias:Array.isArray(d?.ideias)?d.ideias:[],blocos:Array.isArray(d?.blocos)?d.blocos:[],tarefas:Array.isArray(d?.tarefas)?d.tarefas:[],habitos:Array.isArray(d?.habitos)?d.habitos:[],dias:d&&typeof d.dias==='object'&&d.dias?d.dias:{},ritmo:d&&typeof d.ritmo==='object'&&d.ritmo?d.ritmo:{}});
+const norm=d=>({posts:Array.isArray(d?.posts)?d.posts:[],notas:d&&typeof d.notas==='object'&&d.notas&&!Array.isArray(d.notas)?d.notas:{},recorrentes:Array.isArray(d?.recorrentes)?d.recorrentes:[],areas:Array.isArray(d?.areas)&&d.areas.length?d.areas:AREAS0.map(x=>({...x})),ideias:Array.isArray(d?.ideias)?d.ideias:[],blocos:Array.isArray(d?.blocos)?d.blocos:[],tarefas:Array.isArray(d?.tarefas)?d.tarefas:[],habitos:Array.isArray(d?.habitos)?d.habitos:[],dias:d&&typeof d.dias==='object'&&d.dias?d.dias:{},ritmo:d&&typeof d.ritmo==='object'&&d.ritmo?d.ritmo:{}});
 const dia=k=>S.dias[k]||(S.dias[k]={habitos:[],nota:''});
 const ritmo=()=>Object.assign({remedio:'08:00',inicio:90,pico:240,almoco:'13:00',almocoFim:'14:00'},S.ritmo||{});
 const estado=k=>S.dias[k||hoje()]?.estado||'';
@@ -471,7 +521,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function mergeArr(b,l,r){const B=new Map((b||[]).map(x=>[x.id,x])),L=new Map((l||[]).map(x=>[x.id,x])),R=new Map((r||[]).map(x=>[x.id,x]));const ids=[...new Set([...(r||[]).map(x=>x.id),...(l||[]).map(x=>x.id)])];const out=[];
   for(const id of ids){const bi=B.get(id),li=L.get(id),ri=R.get(id);let v;if(same(li,bi))v=ri;else if(same(ri,bi))v=li;else v=li===undefined?ri:li;if(v!==undefined)out.push(v)}return out}
 function mergeObj(b,l,r){b=b||{};l=l||{};r=r||{};const out={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const bi=b[k],li=l[k],ri=r[k];let v;if(same(li,bi))v=ri;else if(same(ri,bi))v=li;else v=li===undefined?ri:li;if(v!==undefined)out[k]=v}return out}
-function merge3(b,l,r){b=b||{};const o={};for(const k of ['blocos','tarefas','habitos','ideias','recorrentes','areas'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['dias','notas'])o[k]=mergeObj(b[k],l[k],r[k]);o.ritmo=same(l.ritmo,b.ritmo)?r.ritmo:l.ritmo;return norm(o)}
+function merge3(b,l,r){b=b||{};const o={};for(const k of ['blocos','tarefas','habitos','ideias','recorrentes','areas','posts'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['dias','notas'])o[k]=mergeObj(b[k],l[k],r[k]);o.ritmo=same(l.ritmo,b.ritmo)?r.ritmo:l.ritmo;return norm(o)}
 function publico(){const keep=['id','titulo','prio','prazo','feita','feitaEm','foco','periodo','ord','min','energia','emo','hora','status','area','solic','coments','passos','real','rec','criada'];
   const R=ritmo();return{atualizado:new Date().toISOString(),blocos:S.blocos,r:{a:R.remedio,b:R.inicio,c:R.pico,d:R.almoco,e:R.almocoFim},areas:S.areas,tarefas:S.tarefas.map(t=>Object.fromEntries(Object.entries(t).filter(([k])=>keep.includes(k))))}}
 function save(){if(!owner||!token)return;pend=true;clearTimeout(timer);timer=setTimeout(flush,1500);status('Alterações a salvar…')}
@@ -495,7 +545,7 @@ async function puxar(){ // busca mudanças feitas em outro aparelho
   try{if(owner&&token){const r=await getFile(DATA_REPO,'dados.json',null,true);if(r.json){const rem=norm(r.json);etag=r.etag;if(sha!==r.sha){S=merge3(base,S,rem);base=rem;sha=r.sha;render()}}}
       else{const r=await getFile(SITE_REPO,'publico.json',PUB_BRANCH,true);if(r.json){etag=r.etag;S=fromPub(r.json);render();if(r.json.atualizado)status('Acompanhando ao vivo · atualizado às '+new Date(r.json.atualizado).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}}}
   catch(e){}syncing=false}
-function fromPub(p){return norm({blocos:p.blocos||[],tarefas:p.tarefas||[],areas:p.areas||[],ritmo:p.r?{remedio:p.r.a,inicio:p.r.b,pico:p.r.c,almoco:p.r.d,almocoFim:p.r.e}:{},habitos:[],ideias:[],dias:{},notas:{}})}
+function fromPub(p){return norm({blocos:p.blocos||[],tarefas:p.tarefas||[],areas:p.areas||[],ritmo:p.r?{remedio:p.r.a,inicio:p.r.b,pico:p.r.c,almoco:p.r.d,almocoFim:p.r.e}:{},habitos:[],ideias:[],posts:[],dias:{},notas:{}})}
 function toast(msg,fn,label){undo=fn;$('#tmsg').textContent=msg;$('#tundo').hidden=!fn;$('#tundo').textContent=label||'Desfazer';$('#toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('show');undo=null},6000)}
 function prazoTxt(p){if(!p)return'';const h=hoje();if(p<h)return'<span class="late">passou do prazo, replaneje sem culpa</span>';if(p===h)return'<span class="soon">vence hoje</span>';if(p===addD(h,1))return'<span>vence amanhã</span>';return`<span>até ${p.slice(8)}/${p.slice(5,7)}</span>`}
 
@@ -603,7 +653,7 @@ function render(){
   $('#bd').innerHTML=DL.map((d,i)=>`<button type="button" class="day${selDays.includes(i)?' on':''}" data-d="${i}" aria-pressed="${selDays.includes(i)}" aria-label="${DN[i]}">${d}</button>`).join('');
   renderIdeias();
   document.querySelectorAll('.views button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
-  const q=view==='quadro',pn=view==='painel',hj=view==='hoje';$('#board').hidden=!q;$('#painel').hidden=!pn;$('#mainhoje').hidden=!hj;$('#now').hidden=!hj;$('#focard').hidden=!hj;
+  if(view==='conteudo'&&!owner)view='hoje';const q=view==='quadro',pn=view==='painel',hj=view==='hoje',cn=view==='conteudo';$('#board').hidden=!q;$('#painel').hidden=!pn;$('#conteudo').hidden=!cn;if(cn)renderConteudo();renderPostDrawer();renderHjPosts();$('#mainhoje').hidden=!hj;$('#now').hidden=!hj;$('#focard').hidden=!hj;
   if(pn)renderPainel();renderRec();renderAvisos();if(drawerId)renderDrawer();
   $('#conn').textContent=owner?`Conectada ao GitHub: ${GH_OWNER}/${DATA_REPO} (dados) e ${GH_OWNER}/${SITE_REPO} (acompanhamento).`:'';
   const atr=owner?S.tarefas.filter(t=>!t.feita&&((t.foco&&t.foco<k)||(!t.foco&&t.prazo&&t.prazo>='2000'&&t.prazo<k))):[];
@@ -620,7 +670,7 @@ function renderIdeias(){
     const fl=/^https:\/\//.test(i.fonte||'')?`<a class="when" href="${esc(i.fonte)}" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:6px;color:inherit;text-decoration:underline">📰 Ver notícia de origem</a>`:'';
     let body=fl+(op?`<input type="text" data-itx="${id}" value="${esc(i.texto)}" aria-label="Texto da ideia"><textarea data-inota="${id}" placeholder="Detalhes: para quem é, por que importa, como seria pronto…" aria-label="Detalhes da ideia">${esc(i.nota||'')}</textarea>`:`<div class="txt">${esc(i.texto)}</div>${i.nota?`<div class="when">${esc(i.nota.slice(0,90))}${i.nota.length>90?'…':''}</div>`:''}`);
     if(op&&ai&&Array.isArray(ai.tarefas)){body+=`<div class="sug"><h3>${esc(ai.titulo||'Sugestão')}</h3>${ai.resumo?`<p>${esc(ai.resumo)}</p>`:''}${Array.isArray(ai.perguntas)&&ai.perguntas.length?`<p><b>Para pensar:</b> ${ai.perguntas.map(esc).join(' · ')}</p>`:''}${ai.tarefas.map((t,j)=>`<label><input type="checkbox" data-isel="${id}" data-j="${j}"${t.sel===false?'':' checked'}><span><b>${esc(t.titulo)}</b> <span class="meta" style="display:inline">${t.min?esc(dur(t.min)):''} · ${t.energia==='leve'?'leve':'exige foco'} · ${esc(PN[t.prio]||'Média')}</span>${Array.isArray(t.passos)&&t.passos.length?`<ul>${t.passos.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</span></label>`).join('')}<button class="btn" data-icriar="${id}">Criar tarefas selecionadas</button></div>`}
-    const acts=i.status==='virou'?`<span class="when">virou ${i.tarefas?.length||1} tarefa${(i.tarefas?.length||1)>1?'s':''}</span><button class="ico" data-irev="${id}">Reabrir</button>`:`<button class="ico" data-iop="${id}">${op?'Fechar':'Refinar'}</button>${op&&sample?`<button class="ico" data-iai="${id}"${ibusy.has(i.id)?' disabled':''}>${ibusy.has(i.id)?'Pensando…':'✨ Refinar com IA'}</button>`:''}<button class="ico" data-itask="${id}">→ Tarefa</button>`;
+    const acts=i.status==='virou'&&i.post?`<span class="when">virou post</span><button class="ico" data-pop="${esc(i.post)}">Abrir post</button><button class="ico" data-irev="${id}">Reabrir</button>`:i.status==='virou'?`<span class="when">virou ${i.tarefas?.length||1} tarefa${(i.tarefas?.length||1)>1?'s':''}</span><button class="ico" data-irev="${id}">Reabrir</button>`:`<button class="ico" data-iop="${id}">${op?'Fechar':'Refinar'}</button>${op&&sample?`<button class="ico" data-iai="${id}"${ibusy.has(i.id)?' disabled':''}>${ibusy.has(i.id)?'Pensando…':'✨ Refinar com IA'}</button>`:''}<button class="ico" data-itask="${id}">→ Tarefa</button><button class="ico" data-ipost="${id}">→ Post</button>`;
     return`<div class="idea c-${cs[n%4]}${op?' open':''}${novo===i.id?' nw':''}">${body}<div class="bar2">${acts}<button class="ico" data-irm="${id}" aria-label="Apagar ideia">✕</button></div>${dt?`<span class="when">${dt}</span>`:''}</div>`}).join(''):`<p class="empty">${ifil==='abertas'?'Nenhuma ideia guardada. Quando surgir algo, toque no 💡 aqui embaixo.':'Nenhuma ideia virou tarefa ainda.'}</p>`;
 }
 async function aiIdeia(){} // recurso de IA desativado nesta versão
@@ -628,7 +678,7 @@ const hhmm=h=>{const m=Math.round(h*60);return`${String(Math.floor(m/60)).padSta
 function timeEditor(t,i){const id=esc(t.id);return`<div class="tedit"><label>Começa<input type="time" id="hti" value="${hhmm(i.a)}"></label><label>Termina<input type="time" id="htf" value="${hhmm(i.b)}"></label><button class="btn" data-hsv="${id}">Salvar horário</button>${t.hora?`<button class="btn ghost" data-hau="${id}">Voltar ao automático</button>`:''}<button class="btn ghost" data-hcx="1">Cancelar</button></div>`}
 const STS={andamento:{n:'Em andamento',c:'#fdab3d'},iniciar:{n:'A iniciar',c:'#a5a7b4'},parado:{n:'Parado',c:'#e2445c'},feito:{n:'Finalizado',c:'#00c875'}};
 const PRC={alta:{n:'Alta',c:'#401694'},media:{n:'Média',c:'#5559df'},baixa:{n:'Baixa',c:'#579bfc'}};
-const VIEWS=['hoje','quadro','painel'];let afil='',drawerId=null,view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje',bview='tabela',bq='',collapsed=new Set(),openMonB=null,popFor=null;
+const VIEWS=['hoje','quadro','painel','conteudo'];let afil='',drawerId=null,view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje',bview='tabela',bq='',collapsed=new Set(),openMonB=null,popFor=null;
 const stK=t=>t.feita?'feito':(STS[t.status]?t.status:'iniciar');
 function setStatus(t,s){if(s==='feito'){if(!t.feita){t.feita=true;t.feitaEm=new Date().toISOString()}}else{t.feita=false;t.feitaEm='';t.status=s}}
 const normTxt=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -676,7 +726,7 @@ function renderDrawer(){const dr=$('#drawer');const t=S.tarefas.find(x=>x.id===d
     <span>Solicitante</span><input type="text" data-dsol="${id}" value="${esc(t.solic||'')}" placeholder="Quem pediu?" aria-label="Solicitante">
     <span>Prazo</span><input type="date" data-bprazo="${id}" value="${esc(t.prazo||'')}" aria-label="Prazo">
     <span>Tempo</span><span>${t.min?esc(dur(t.min))+' estimado':'sem estimativa'}${t.real?` · ${esc(dur(t.real))} de foco registrado`:''}</span>
-    ${t.feita?`<span>Concluída</span><span>${esc(fdt(t.feitaEm))}</span>`:''}${t.rec?`<span>Recorrência</span><span>↻ criada automaticamente</span>`:''}
+    ${t.feita?`<span>Concluída</span><span>${esc(fdt(t.feitaEm))}</span>`:''}${t.rec?`<span>Recorrência</span><span>↻ criada automaticamente</span>`:''}${t.post&&S.posts.find(p=>p.id===t.post)?`<span>Post</span><span><button class="ico" style="color:var(--lavink);padding:0" data-pop="${esc(t.post)}">📣 ${esc(S.posts.find(p=>p.id===t.post).titulo||'Abrir post')}</button></span>`:''}
   </div>
   <h3>Passos</h3>${stepsHtml(t)}
   <h3>Atualizações e comentários</h3>
@@ -713,6 +763,83 @@ function renderPainel(){const k=hoje(),now=new Date(),dow=(now.getDay()+6)%7,ini
   <div class="pgrid"><section class="card"><h2>Entregas por semana</h2><div class="wbars">${semanas.map(s=>`<div class="wb"><i style="height:${s.n/mx*100}%"></i><b>${s.n}</b><span>${s.l}</span></div>`).join('')}</div></section>
   <section class="card"><h2>Entregas do mês por área</h2>${porArea.map(x=>`<div class="hb"><span>${esc(x.a.n)}</span><div><i style="width:${x.n/ma*100}%;background:${esc(x.a.c)}"></i></div><b>${x.n}</b></div>`).join('')||'<p class="empty">Ainda sem entregas neste mês.</p>'}</section></div>
   <section class="card"><h2>Tempo previsto x tempo real <small>registrado pelo timer de foco</small></h2>${desv.length?`<p class="hint">Estas levaram bem mais do que o previsto. Vale aumentar a estimativa das próximas parecidas:</p><ul>${desv.map(t=>`<li class="brow"><span class="grow">${esc(t.titulo)}</span><span class="meta" style="display:inline">previsto ${esc(dur(t.min))} · real ${esc(dur(t.real))}</span></li>`).join('')}</ul>`:'<p class="hint">Quando você usar o ▶ Focar numa demanda, o tempo fica registrado aqui. Com o tempo, dá para ver quanto cada tipo de tarefa realmente leva.</p>'}</section>`}
+/* Conteúdo: cronograma de posts */
+const REDES=[{id:'ig',n:'Instagram',s:'IG',c:'#d6246e'},{id:'fb',n:'Facebook',s:'FB',c:'#1877f2'},{id:'li',n:'LinkedIn',s:'IN',c:'#0a66c2'},{id:'tt',n:'TikTok',s:'TT',c:'#4b4b57'},{id:'yt',n:'YouTube',s:'YT',c:'#e01e1e'},{id:'blog',n:'Blog',s:'Blog',c:'#e8762f'},{id:'wa',n:'WhatsApp',s:'WA',c:'#1fa855'},{id:'gmn',n:'Google Meu Negócio',s:'GMN',c:'#2f8f4e'}];
+const PST={ideia:{n:'Ideia',c:'#8d8f9c'},roteiro:{n:'Roteiro / copy',c:'#3d7be0'},design:{n:'Design / produção',c:'#9a52d6'},aprovacao:{n:'Em aprovação',c:'#d98a12'},agendado:{n:'Agendado',c:'#0077aa'},publicado:{n:'Publicado',c:'#00a862'}};
+const FORMATOS=['Carrossel','Reels','Estático','Stories','Vídeo','Artigo','Texto','Live'];
+let cMes=hoje().slice(0,7),cview='cal',cfil=new Set(),postId=null,dragP=null;
+const rede=id=>REDES.find(r=>r.id===id);
+const pCor=p=>(rede((p.redes||[])[0])||{c:'#a5a7b4'}).c;
+const pStatus=p=>PST[p.status]?p.status:'ideia';
+const mesAdd=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};
+const visivel=p=>!cfil.size||(p.redes||[]).some(r=>cfil.has(r));
+function chip(p){const st=PST[pStatus(p)];const rs=(p.redes||[]).map(r=>rede(r)?.s).filter(Boolean).join(' · ')||'sem rede';
+  return`<button class="pch${p.status==='publicado'?' pub':''}" draggable="true" data-pop="${esc(p.id)}" data-pdrag="${esc(p.id)}" style="--rc:${esc(pCor(p))}" title="${esc(p.titulo||'Post sem título')} · ${esc(st.n)}"><b>${esc(p.titulo||'Post sem título')}</b><span><i class="sd" style="background:${st.c}"></i>${p.hora?esc(p.hora)+' · ':''}${esc(rs)}${p.formato?' · '+esc(p.formato):''}</span></button>`}
+function novoPost(base){const p={id:uid(),titulo:'',data:'',hora:'',redes:[],formato:'',status:'ideia',legenda:'',arte:'',notas:'',campanha:'',criada:hoje(),...base};S.posts.push(p);postId=p.id;return p}
+function renderConteudo(){const m=cMes,[y,mo]=[+m.slice(0,4),+m.slice(5,7)];
+  const mn=new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'long'});$('#cmes').textContent=mn.charAt(0).toUpperCase()+mn.slice(1)+' de '+y;
+  document.querySelectorAll('#cvt [data-cv]').forEach(b=>b.classList.toggle('on',b.dataset.cv===cview));
+  $('#cfil').innerHTML=`<button class="tab${cfil.size?'':' on'}" data-cf="">Todas as redes</button>`+REDES.map(r=>`<button class="rb${cfil.has(r.id)?' on':''}" style="--rc:${r.c}" data-cf="${r.id}"><i></i>${esc(r.n)}</button>`).join('');
+  const doMes=S.posts.filter(p=>p.data&&p.data.slice(0,7)===m),vis=doMes.filter(visivel),semData=S.posts.filter(p=>!p.data&&p.status!=='publicado').filter(visivel);
+  const cnt=k=>vis.filter(p=>pStatus(p)===k).length,k=hoje();
+  const kp=(n,l,sub='')=>`<div class="kpi"><b>${n}</b><span>${l}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+  const atras=vis.filter(p=>p.data<k&&!['publicado'].includes(pStatus(p))).length;
+  $('#ckpi').innerHTML=`<div class="ckp">${kp(vis.length,'posts no mês',atras?`${atras} com data passada e não publicado${atras>1?'s':''}`:'')}${kp(cnt('roteiro')+cnt('design'),'em produção')}${kp(cnt('aprovacao'),'aguardando aprovação')}${kp(cnt('agendado'),'agendados')}${kp(cnt('publicado'),'publicados')}</div>`+
+    `<div class="rcount">${REDES.map(r=>({r,n:vis.filter(p=>(p.redes||[]).includes(r.id)).length})).filter(x=>x.n).map(x=>`<span style="--rc:${x.r.c}"><i></i>${esc(x.r.n)}: ${x.n}</span>`).join('')}</div>`;
+  const tray=`<div class="ctray" data-cday=""><span>📥 Sem data (${semData.length})</span>${semData.map(chip).join('')||'<span style="font-weight:500">Arraste um post para cá para tirá-lo do calendário.</span>'}</div>`;
+  if(cview==='lista'){const ls=vis.slice().sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||'')));
+    $('#cbody').innerHTML=tray+(ls.length?`<table class="ctab"><thead><tr><th>Data</th><th>Redes</th><th>Formato</th><th>Post</th><th>Campanha</th><th>Status</th></tr></thead><tbody>${ls.map(p=>{const st=PST[pStatus(p)];return`<tr data-pop="${esc(p.id)}"><td>${esc(p.data.slice(8))}/${esc(p.data.slice(5,7))}${p.hora?' · '+esc(p.hora):''}</td><td>${(p.redes||[]).map(r=>rede(r)?esc(rede(r).s):'').join(', ')||'—'}</td><td>${esc(p.formato||'—')}</td><td><b>${esc(p.titulo||'Post sem título')}</b></td><td>${esc(p.campanha||'—')}</td><td><span class="spill" style="background:${st.c}">${esc(st.n)}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Nenhum post neste mês ainda. Use o + Novo post para começar.</p>');return}
+  const first=new Date(y,mo-1,1),off=(first.getDay()+6)%7,ini=addD(iso(first),-off),dias=Math.ceil((off+new Date(y,mo,0).getDate())/7)*7;
+  let h=['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="cwd">${d}</div>`).join('');
+  for(let i=0;i<dias;i++){const d=addD(ini,i),ps=S.posts.filter(p=>p.data===d&&visivel(p)).sort((a,b)=>(a.hora||'99').localeCompare(b.hora||'99'));
+    h+=`<div class="cday${d.slice(0,7)!==m?' out':''}${d===k?' hj':''}" data-cday="${d}"><div class="cn"><span>${+d.slice(8)}</span><button class="cadd" data-pnew="${d}" aria-label="Novo post em ${d.slice(8)}/${d.slice(5,7)}">+</button></div>${ps.map(chip).join('')}</div>`}
+  $('#cbody').innerHTML=tray+`<div class="cgrid">${h}</div>`}
+function renderPostDrawer(){const dr=$('#pdrawer'),p=S.posts.find(x=>x.id===postId);if(!p||!owner){dr.hidden=true;postId=null;return}dr.hidden=false;
+  $('#pdtitle').textContent=p.titulo||'Novo post';const id=esc(p.id),I=p.ideia&&S.ideias.find(x=>x.id===p.ideia),T=p.tarefa&&S.tarefas.find(x=>x.id===p.tarefa);
+  const camps=[...new Set(S.posts.map(x=>x.campanha).filter(Boolean))];
+  $('#pdbody').innerHTML=`<label>Título do post<input type="text" data-pf="titulo" value="${esc(p.titulo)}" placeholder="Ex.: Carrossel caminhonetes no interior"></label>
+  <div class="two"><label>Data<input type="date" data-pf="data" value="${esc(p.data)}"></label><label>Horário<input type="time" data-pf="hora" value="${esc(p.hora)}"></label></div>
+  <label>Redes sociais<div class="rsel">${REDES.map(r=>`<button type="button" class="rb${(p.redes||[]).includes(r.id)?' on':''}" style="--rc:${r.c}" data-prede="${r.id}" aria-pressed="${(p.redes||[]).includes(r.id)}"><i></i>${esc(r.n)}</button>`).join('')}</div></label>
+  <div class="two"><label>Formato<select data-pf="formato"><option value="">Escolha…</option>${FORMATOS.map(f=>`<option${p.formato===f?' selected':''}>${f}</option>`).join('')}</select></label>
+  <label>Status<select data-pf="status">${Object.entries(PST).map(([k,v])=>`<option value="${k}"${pStatus(p)===k?' selected':''}>${v.n}</option>`).join('')}</select></label></div>
+  <label>Campanha ou tema<input type="text" data-pf="campanha" value="${esc(p.campanha)}" list="camplist" placeholder="Ex.: Segurança no fim de ano"><datalist id="camplist">${camps.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+  <label>Legenda / copy<textarea data-pf="legenda" placeholder="Texto do post, roteiro ou estrutura do artigo">${esc(p.legenda)}</textarea></label>
+  <label>Link da arte ou material<input type="url" data-pf="arte" value="${esc(p.arte)}" placeholder="https://… (Canva, Drive, Figma)"></label>${/^https:\/\//.test(p.arte||'')?`<a href="${esc(p.arte)}" target="_blank" rel="noopener" style="color:var(--lavink);font-weight:600;font-size:14px">Abrir material ↗</a>`:''}
+  <label>Observações<textarea data-pf="notas" style="min-height:80px" placeholder="Aprovação, referências, hashtags…">${esc(p.notas)}</textarea></label>
+  ${I||p.fonte?`<div class="plink">${I?`💡 Veio da ideia: <b>${esc(I.texto)}</b>`:''}${/^https:\/\//.test(p.fonte||'')?`<a href="${esc(p.fonte)}" target="_blank" rel="noopener">📰 Notícia de origem</a>`:''}</div>`:''}
+  <div class="plink">${T?`📋 Tarefa: <b>${esc(T.titulo)}</b> <span class="spill" style="background:${STS[stK(T)].c}">${STS[stK(T)].n}</span><button class="ico" style="color:var(--lavink)" data-dr="${esc(T.id)}">Abrir tarefa</button>`:`📋 Ainda sem tarefa de produção.<button class="btn ghost" data-ptask="${id}">Criar tarefa no quadro</button>`}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-pdup="${id}">Duplicar</button><button class="btn ghost" data-prm="${id}" style="color:var(--hot)">Apagar post</button></div>`}
+function fecharPost(){const p=S.posts.find(x=>x.id===postId);postId=null;if(p&&!p.titulo&&!(p.redes||[]).length&&!p.legenda&&!p.notas&&!p.arte&&!p.ideia){S.posts=S.posts.filter(x=>x!==p);save()}if(view==='conteudo')renderConteudo();renderPostDrawer()}
+function renderHjPosts(){const el=$('#hjposts');if(!el)return;const k=hoje(),ps=owner?S.posts.filter(p=>p.data===k&&pStatus(p)!=='publicado'):[];
+  el.innerHTML=ps.length?`<div class="hjp">📣 Post${ps.length>1?'s':''} de hoje: ${ps.map(p=>`<button class="ico" style="color:var(--ink);text-decoration:underline" data-pop="${esc(p.id)}">${esc(p.titulo||'Post sem título')}${p.hora?' · '+esc(p.hora):''} (${esc(PST[pStatus(p)].n)})</button>`).join('')}</div>`:''}
+function idParaPost(I){const t=(I.texto||'').replace(/^Post semanal:\s*/i,''),tl=(t+' '+(I.nota||'').slice(0,400)).toLowerCase(),redes=[];
+  if(/instagram/.test(tl))redes.push('ig');if(/linkedin/.test(tl))redes.push('li');if(/\bblog\b/.test(tl))redes.push('blog');if(/tiktok/.test(tl))redes.push('tt');if(/facebook/.test(tl))redes.push('fb');if(/youtube/.test(tl))redes.push('yt');
+  const formato=FORMATOS.find(f=>tl.includes(f.toLowerCase()))||'';
+  return{titulo:t.replace(/\s*\([^)]*\)\s*$/,'').slice(0,120),redes:redes.slice(0,2),formato,legenda:I.nota||'',fonte:I.fonte||'',ideia:I.id}}
+document.addEventListener('click',e=>{if(!owner)return;
+  if(e.target.closest('[data-dr]')&&postId){postId=null;renderPostDrawer();return}
+  const cm=e.target.closest('[data-cm]');if(cm){const n=+cm.dataset.cm;cMes=n?mesAdd(cMes,n):hoje().slice(0,7);renderConteudo();return}
+  const cv=e.target.closest('[data-cv]');if(cv){cview=cv.dataset.cv;renderConteudo();return}
+  const cf=e.target.closest('[data-cf]');if(cf){const r=cf.dataset.cf;if(!r)cfil.clear();else cfil.has(r)?cfil.delete(r):cfil.add(r);renderConteudo();return}
+  const pn=e.target.closest('[data-pnew]');if(pn){novoPost({data:pn.dataset.pnew||''});if(view!=='conteudo')setView('conteudo');else{renderConteudo();renderPostDrawer()}save();setTimeout(()=>{const t=document.querySelector('#pdbody [data-pf="titulo"]');t&&t.focus()},30);return}
+  const cd=e.target.closest('.cday');if(cd&&!e.target.closest('.pch')&&matchMedia('(max-width:700px)').matches){novoPost({data:cd.dataset.cday});renderConteudo();renderPostDrawer();save();return}
+  const po=e.target.closest('[data-pop]');if(po){postId=po.dataset.pop;drawerId=null;renderDrawer();renderPostDrawer();return}
+  if(e.target.closest('[data-pdclose]')){fecharPost();return}
+  const prd=e.target.closest('[data-prede]');if(prd){const p=S.posts.find(x=>x.id===postId);if(p){const r=prd.dataset.prede;p.redes=(p.redes||[]).includes(r)?p.redes.filter(x=>x!==r):[...(p.redes||[]),r];renderPostDrawer();if(view==='conteudo')renderConteudo();save()}return}
+  const ip=e.target.closest('[data-ipost]');if(ip){const I=S.ideias.find(x=>x.id===ip.dataset.ipost);if(I){const p=novoPost(idParaPost(I));I.status='virou';I.post=p.id;iopen.delete(I.id);cMes=hoje().slice(0,7);setView('conteudo');save();toast('Virou post! Está em "Sem data". Escolha o dia no calendário.',()=>{S.posts=S.posts.filter(x=>x.id!==p.id);I.status='nova';delete I.post;postId=null;render()})}return}
+  const pt=e.target.closest('[data-ptask]');if(pt){const p=S.posts.find(x=>x.id===pt.dataset.ptask);if(p){const id=uid(),rs=(p.redes||[]).map(r=>rede(r)?.n).filter(Boolean).join(', ');
+    S.tarefas.push({id,titulo:`Produzir post: ${p.titulo||'sem título'}${rs?` (${rs})`:''}`,prio:'media',prazo:p.data?addD(p.data,-1):'',feita:false,criada:hoje(),passos:[],status:'iniciar',area:S.areas.some(a=>a.id==='conteudo')?'conteudo':'',post:p.id});p.tarefa=id;if(pStatus(p)==='ideia')p.status='roteiro';render();save();toast(p.data?'Tarefa criada no quadro, com prazo um dia antes do post.':'Tarefa criada no quadro. Quando o post tiver data, ajuste o prazo.')}return}
+  const pd=e.target.closest('[data-pdup]');if(pd){const p=S.posts.find(x=>x.id===pd.dataset.pdup);if(p){const c=clone(p);delete c.tarefa;delete c.ideia;c.id=uid();c.status=pStatus(p)==='publicado'?'ideia':c.status;c.titulo=(p.titulo||'Post')+' (cópia)';c.criada=hoje();S.posts.push(c);postId=c.id;render();save();toast('Post duplicado. Ajuste a data e as redes.')}return}
+  const pr=e.target.closest('[data-prm]');if(pr){const k=S.posts.findIndex(x=>x.id===pr.dataset.prm);if(k>-1){const[x]=S.posts.splice(k,1);postId=null;render();save();toast('Post apagado.',()=>{S.posts.splice(k,0,x);render()})}return}
+});
+document.addEventListener('input',e=>{if(!owner)return;const f=e.target.dataset&&e.target.dataset.pf;if(!f)return;const p=S.posts.find(x=>x.id===postId);if(!p)return;
+  p[f]=f==='titulo'?e.target.value.slice(0,140):e.target.value;if(f==='titulo')$('#pdtitle').textContent=p.titulo||'Novo post';save()});
+document.addEventListener('change',e=>{if(!owner)return;const f=e.target.dataset&&e.target.dataset.pf;if(!f)return;const p=S.posts.find(x=>x.id===postId);if(!p)return;
+  p[f]=e.target.value;if(f==='data'&&p.data)cMes=p.data.slice(0,7);if(view==='conteudo')renderConteudo();renderHjPosts();if(f==='status'||f==='arte')renderPostDrawer();save()});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-pdrag]');if(!c||!owner)return;dragP=c.dataset.pdrag;try{e.dataTransfer.setData('text/plain',dragP);e.dataTransfer.effectAllowed='move'}catch(x){}});
+document.addEventListener('dragover',e=>{const c=dragP&&e.target.closest&&e.target.closest('[data-cday]');if(!c)return;e.preventDefault();document.querySelectorAll('.cday.ov').forEach(x=>x!==c&&x.classList.remove('ov'));c.classList.add('ov')});
+document.addEventListener('drop',e=>{const c=dragP&&e.target.closest&&e.target.closest('[data-cday]');if(!c)return;e.preventDefault();const p=S.posts.find(x=>x.id===dragP);dragP=null;if(!p)return;const was=p.data;p.data=c.dataset.cday;renderConteudo();renderPostDrawer();renderHjPosts();save();toast(p.data?`Movido para ${p.data.slice(8)}/${p.data.slice(5,7)}.`:'Post sem data.',()=>{p.data=was;renderConteudo()})});
+document.addEventListener('dragend',()=>{dragP=null;document.querySelectorAll('.cday.ov').forEach(x=>x.classList.remove('ov'))});
 /* Avisos */
 const AV='rotina_avisos';let avisos=false;try{avisos=localStorage.getItem(AV)==='1'&&'Notification'in window&&Notification.permission==='granted'}catch(e){}
 let swReg=null;if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
@@ -771,7 +898,7 @@ $('#bimpf').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
   const prev=clone(S);S=norm({...d,areas:d.areas||S.areas,recorrentes:d.recorrentes||S.recorrentes});render();save();toast(`Backup importado: ${S.tarefas.length} demandas.`,()=>{S=norm(prev)})}catch(err){toast('Esse arquivo não é um backup válido da rotina.')}});
 document.addEventListener('submit',e=>{if(e.target.id!=='badd')return;e.preventDefault();const v=$('#baddt').value.trim();if(!v)return;const id=uid();S.tarefas.push({id,titulo:v,prio:'media',prazo:'',feita:false,status:'iniciar',criada:hoje()});novo=id;render();save();setTimeout(()=>{const i=$('#baddt');i&&i.focus()},0)});
 $('#bsearch').addEventListener('input',e=>{bq=e.target.value;renderBoard()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();if(drawerId){drawerId=null;renderDrawer()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();if(drawerId){drawerId=null;renderDrawer()}else if(postId){fecharPost()}}});
 window.addEventListener('scroll',()=>closePop(),{passive:true});
 window.addEventListener('hashchange',()=>{const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';if(v!==view){view=v;render()}});
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-kid]');if(c&&owner){e.dataTransfer.setData('text/plain',c.dataset.kid);e.dataTransfer.effectAllowed='move'}});
@@ -897,7 +1024,7 @@ async function boot(){
 window.addEventListener('beforeunload',e=>{if(pend){flush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-login]');if(!b)return;const v=$('#tokin').value.trim();if(b.dataset.login==='sair'){try{localStorage.removeItem(TK)}catch(x){}location.reload();return}
   if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){toast('Esse token não parece válido. Ele começa com github_pat_.');return}try{localStorage.setItem(TK,v)}catch(x){}location.reload()});
-window.__rotina={get S(){return S}};
+window.__rotina={get S(){return S},get postId(){return postId},get view(){return view}};
 boot();
 }
 </script>
