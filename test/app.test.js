@@ -103,11 +103,19 @@ test('conteúdo: calendário, ideia vira post, tarefa vinculada e privacidade', 
   assert.match(d.querySelector('.ctray').textContent, /Reels sobre furtos/);
   await espera(2200);
   const priv = srv.ler('rotina-dados/dados.json@main'); assert.strictEqual(priv.posts.length, 2);
-  const pub = srv.ler('rotina/publico.json@dados'); assert.strictEqual(pub.posts, undefined);
-  assert.ok(!JSON.stringify(pub).includes('Reels sobre furtos'));
+  const pub = srv.ler('rotina/publico.json@dados'); assert.strictEqual(pub.posts.length, 2);
+  assert.ok(pub.posts.every((p) => !('legenda' in p) && !('notas' in p) && !('fonte' in p) && !('ideia' in p) && !('arte' in p)));
+  assert.ok(!JSON.stringify(pub).includes('Post semanal'));
   assert.deepStrictEqual(w.erros, []);
   const v = ab(srv, null); await espera(150);
-  assert.strictEqual(v.getComputedStyle(v.document.querySelector('[data-view="conteudo"]')).display, 'none');
+  const vd = v.document; vd.querySelector('[data-view="conteudo"]').click();
+  assert.strictEqual(vd.querySelector('#conteudo').hidden, false);
+  assert.match(vd.querySelector(`#cbody [data-cday="${hj}"]`).textContent, /Carrossel teste/);
+  vd.querySelector(`#cbody [data-cday="${hj}"] .pch`).click();
+  assert.strictEqual(vd.querySelector('#pdrawer').hidden, false);
+  assert.strictEqual(vd.querySelector('#pdbody input'), null);
+  assert.match(vd.querySelector('#pdbody').textContent, /Instagram, LinkedIn/);
+  assert.deepStrictEqual(v.erros, []);
 });
 
 test('post vazio some ao fechar', async () => {
