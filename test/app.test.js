@@ -125,3 +125,25 @@ test('post vazio some ao fechar', async () => {
   d.querySelector('[data-pdclose]').click();
   assert.strictEqual(w.eval('__rotina.S.posts.length'), 0);
 });
+
+test('gestão comercial: cria por frente, aparece no quadro e para quem acompanha', async () => {
+  const srv = novo(); const w = ab(srv, TOKEN); await espera(150); const d = w.document;
+  d.querySelector('[data-view="comercial"]').click();
+  assert.strictEqual(d.querySelector('#comercial').hidden, false);
+  d.querySelector('#comt').value = 'Revisar script de qualificação'; d.querySelector('#comf').value = 'processos'; d.querySelector('#comp').value = 'alta';
+  d.querySelector('#fcom').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
+  const t = JSON.parse(w.eval(`JSON.stringify(__rotina.S.tarefas.find(t=>t.titulo==='Revisar script de qualificação'))`));
+  assert.strictEqual(t.area, 'comercial'); assert.strictEqual(t.frente, 'processos'); assert.strictEqual(t.prio, 'alta');
+  assert.match(d.querySelector('#combody').textContent, /Processos e playbook[\s\S]*Revisar script/);
+  d.querySelector(`#combody [data-dr="${t.id}"]`).click();
+  const fs = d.querySelector(`[data-dfrente="${t.id}"]`); fs.value = 'metas'; fs.dispatchEvent(new w.Event('change', { bubbles: true }));
+  assert.strictEqual(w.eval(`__rotina.S.tarefas.find(t=>t.id==='${t.id}').frente`), 'metas');
+  d.querySelector('[data-drclose]').click();
+  assert.ok(w.eval('__rotina.S.areas.some(a=>a.id==="comercial")'));
+  await espera(2200);
+  const pub = srv.ler('rotina/publico.json@dados'); assert.ok(pub.tarefas.some((x) => x.frente === 'metas'));
+  const v = ab(srv, null); await espera(150); v.document.querySelector('[data-view="comercial"]').click();
+  assert.match(v.document.querySelector('#combody').textContent, /Revisar script/);
+  assert.strictEqual(v.getComputedStyle(v.document.querySelector('#fcom')).display, 'none');
+  assert.deepStrictEqual(w.erros, []); assert.deepStrictEqual(v.erros, []);
+});

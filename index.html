@@ -272,6 +272,22 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
 .nw{animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @keyframes pop{from{transform:translateY(-1px) rotate(-45deg) scale(.3)}}
+/* Gestão comercial */
+.cform{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:8px;margin-bottom:14px}
+.cform input,.cform select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fcol{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);display:grid;gap:8px;align-content:start}
+.fcol h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fcol h3 small{font-size:12px;color:var(--mute);font-weight:700;background:var(--soft);border-radius:99px;padding:2px 8px}
+.fcol .fdesc{margin:-4px 0 2px;font-size:12px;color:var(--mute)}
+.ccard{background:var(--soft);border-radius:12px;padding:8px 10px;display:grid;gap:4px;border-left:4px solid var(--pc,#a5a7b4)}
+.ccard button.tl2{all:unset;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3}
+.ccard .cm2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute);font-weight:600}
+.ccard .pillb{min-height:24px;padding:1px 10px;font-size:12px}
+.ccard .late{color:var(--hot)}
+.cprox{margin-top:16px}
+@media(max-width:760px){.cform{grid-template-columns:1fr 1fr}.cform input#comt{grid-column:1/-1}.cform .btn{grid-column:1/-1}}
+.ro #fcom{display:none!important}
 /* Conteúdo: calendário de posts */
 #pdrawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);z-index:16;display:flex;flex-direction:column}
 #pdbody{padding:14px 18px 30px;overflow-y:auto;display:grid;gap:12px}
@@ -328,7 +344,7 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
       <div><h1 id="greet">Olá, Tayná</h1><p class="sub" id="date"></p></div>
       <div class="mood" id="mood"></div>
     </div>
-    <nav class="views" aria-label="Telas"><button data-view="hoje" class="on">📅 Meu dia</button><button data-view="quadro">📋 Quadro de demandas</button><button data-view="painel">📊 Painel</button><button data-view="conteudo">🗓️ Conteúdo</button><button class="navbell" id="bbell" type="button">🔕 Avisos</button></nav>
+    <nav class="views" aria-label="Telas"><button data-view="hoje" class="on">📅 Meu dia</button><button data-view="quadro">📋 Quadro de demandas</button><button data-view="painel">📊 Painel</button><button data-view="conteudo">🗓️ Conteúdo</button><button data-view="comercial">🤝 Comercial</button><button class="navbell" id="bbell" type="button">🔕 Avisos</button></nav>
     <section class="now" id="now"></section>
       <section class="card" id="focard" style="margin-top:14px">
         <h2>Foco <small id="fsub">timer</small></h2>
@@ -358,6 +374,11 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
 </section>
 <section class="band" id="painel" hidden>
   <div class="in"><div class="btop"><h2 style="margin:0">Painel</h2><p class="hint" style="margin:0">Sua semana e seu mês em números.</p></div><div id="pbody"></div></div>
+</section>
+<section class="band" id="comercial" hidden>
+  <div class="in"><div class="btop"><h2 style="margin:0">Gestão comercial</h2><p class="hint" style="margin:0">Suas demandas da operação comercial, organizadas por frente. Elas também aparecem no Quadro, no Meu dia e no bom dia.</p></div>
+  <form id="fcom" class="cform"><input id="comt" type="text" maxlength="140" placeholder="Nova demanda comercial. Ex.: Revisar script de qualificação" aria-label="Nova demanda comercial" required><select id="comf" aria-label="Frente"></select><select id="comp" aria-label="Prioridade"><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select><input id="comd" type="date" aria-label="Prazo"><button class="btn">Adicionar</button></form>
+  <div id="comkpi"></div><div class="tabs" id="comtabs"></div><div id="combody"></div></div>
 </section>
 <section class="band" id="conteudo" hidden>
   <div class="in"><div class="btop"><h2 style="margin:0">Conteúdo</h2><div class="cnav"><button class="ico" data-cm="-1" aria-label="Mês anterior">‹</button><b id="cmes"></b><button class="ico" data-cm="1" aria-label="Próximo mês">›</button><button class="btn ghost" data-cm="0">Este mês</button></div><div class="tabs" id="cvt" style="margin:0"><button class="tab" data-cv="cal">Calendário</button><button class="tab" data-cv="lista">Lista</button></div><button class="btn" data-pnew="">+ Novo post</button></div>
@@ -488,8 +509,8 @@ const fmt=t=>fH(toH(t));
 const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?`${h}h${r?String(r).padStart(2,'0'):''}`:`${r} min`};
 const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60+n.getSeconds()/3600};
 const status=t=>{$('#status').textContent=t};
-const AREAS0=[{id:'conteudo',n:'Conteúdo',c:'#e2445c'},{id:'video',n:'Vídeo',c:'#a25ddc'},{id:'ml',n:'Mercado Livre',c:'#fdab3d'},{id:'crm',n:'CRM/RevOps',c:'#0086c0'},{id:'eventos',n:'Eventos',c:'#00c875'},{id:'site',n:'Site',c:'#579bfc'},{id:'gestao',n:'Gestão',c:'#784bd1'}];
-const norm=d=>({posts:Array.isArray(d?.posts)?d.posts:[],notas:d&&typeof d.notas==='object'&&d.notas&&!Array.isArray(d.notas)?d.notas:{},recorrentes:Array.isArray(d?.recorrentes)?d.recorrentes:[],areas:Array.isArray(d?.areas)&&d.areas.length?d.areas:AREAS0.map(x=>({...x})),ideias:Array.isArray(d?.ideias)?d.ideias:[],blocos:Array.isArray(d?.blocos)?d.blocos:[],tarefas:Array.isArray(d?.tarefas)?d.tarefas:[],habitos:Array.isArray(d?.habitos)?d.habitos:[],dias:d&&typeof d.dias==='object'&&d.dias?d.dias:{},ritmo:d&&typeof d.ritmo==='object'&&d.ritmo?d.ritmo:{}});
+const AREAS0=[{id:'conteudo',n:'Conteúdo',c:'#e2445c'},{id:'video',n:'Vídeo',c:'#a25ddc'},{id:'ml',n:'Mercado Livre',c:'#fdab3d'},{id:'crm',n:'CRM/RevOps',c:'#0086c0'},{id:'eventos',n:'Eventos',c:'#00c875'},{id:'site',n:'Site',c:'#579bfc'},{id:'gestao',n:'Gestão',c:'#784bd1'},{id:'comercial',n:'Comercial',c:'#037f4c'}];
+const norm=d=>({posts:Array.isArray(d?.posts)?d.posts:[],notas:d&&typeof d.notas==='object'&&d.notas&&!Array.isArray(d.notas)?d.notas:{},recorrentes:Array.isArray(d?.recorrentes)?d.recorrentes:[],areas:(a=>a.some(x=>x.id==='comercial')?a:[...a,{id:'comercial',n:'Comercial',c:'#037f4c'}])(Array.isArray(d?.areas)&&d.areas.length?d.areas:AREAS0.map(x=>({...x}))),ideias:Array.isArray(d?.ideias)?d.ideias:[],blocos:Array.isArray(d?.blocos)?d.blocos:[],tarefas:Array.isArray(d?.tarefas)?d.tarefas:[],habitos:Array.isArray(d?.habitos)?d.habitos:[],dias:d&&typeof d.dias==='object'&&d.dias?d.dias:{},ritmo:d&&typeof d.ritmo==='object'&&d.ritmo?d.ritmo:{}});
 const dia=k=>S.dias[k]||(S.dias[k]={habitos:[],nota:''});
 const ritmo=()=>Object.assign({remedio:'08:00',inicio:90,pico:240,almoco:'13:00',almocoFim:'14:00'},S.ritmo||{});
 const estado=k=>S.dias[k||hoje()]?.estado||'';
@@ -522,7 +543,7 @@ function mergeArr(b,l,r){const B=new Map((b||[]).map(x=>[x.id,x])),L=new Map((l|
   for(const id of ids){const bi=B.get(id),li=L.get(id),ri=R.get(id);let v;if(same(li,bi))v=ri;else if(same(ri,bi))v=li;else v=li===undefined?ri:li;if(v!==undefined)out.push(v)}return out}
 function mergeObj(b,l,r){b=b||{};l=l||{};r=r||{};const out={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const bi=b[k],li=l[k],ri=r[k];let v;if(same(li,bi))v=ri;else if(same(ri,bi))v=li;else v=li===undefined?ri:li;if(v!==undefined)out[k]=v}return out}
 function merge3(b,l,r){b=b||{};const o={};for(const k of ['blocos','tarefas','habitos','ideias','recorrentes','areas','posts'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['dias','notas'])o[k]=mergeObj(b[k],l[k],r[k]);o.ritmo=same(l.ritmo,b.ritmo)?r.ritmo:l.ritmo;return norm(o)}
-function publico(){const keep=['id','titulo','prio','prazo','feita','feitaEm','foco','periodo','ord','min','energia','emo','hora','status','area','solic','coments','passos','real','rec','criada'];
+function publico(){const keep=['id','titulo','prio','prazo','feita','feitaEm','foco','periodo','ord','min','energia','emo','hora','status','area','solic','coments','passos','real','rec','criada','frente'];
   const R=ritmo();return{atualizado:new Date().toISOString(),blocos:S.blocos,r:{a:R.remedio,b:R.inicio,c:R.pico,d:R.almoco,e:R.almocoFim},areas:S.areas,posts:S.posts.map(x=>Object.fromEntries(Object.entries(x).filter(([k])=>['id','titulo','data','hora','redes','formato','status','campanha'].includes(k)))),tarefas:S.tarefas.map(t=>Object.fromEntries(Object.entries(t).filter(([k])=>keep.includes(k))))}}
 function save(){if(!owner||!token)return;pend=true;clearTimeout(timer);timer=setTimeout(flush,1500);status('Alterações a salvar…')}
 async function flush(){
@@ -653,7 +674,7 @@ function render(){
   $('#bd').innerHTML=DL.map((d,i)=>`<button type="button" class="day${selDays.includes(i)?' on':''}" data-d="${i}" aria-pressed="${selDays.includes(i)}" aria-label="${DN[i]}">${d}</button>`).join('');
   renderIdeias();
   document.querySelectorAll('.views button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
-  const q=view==='quadro',pn=view==='painel',hj=view==='hoje',cn=view==='conteudo';$('#board').hidden=!q;$('#painel').hidden=!pn;$('#conteudo').hidden=!cn;if(cn)renderConteudo();renderPostDrawer();renderHjPosts();$('#mainhoje').hidden=!hj;$('#now').hidden=!hj;$('#focard').hidden=!hj;
+  const q=view==='quadro',pn=view==='painel',hj=view==='hoje',cn=view==='conteudo',cmv=view==='comercial';$('#comercial').hidden=!cmv;if(cmv)renderComercial();$('#board').hidden=!q;$('#painel').hidden=!pn;$('#conteudo').hidden=!cn;if(cn)renderConteudo();renderPostDrawer();renderHjPosts();$('#mainhoje').hidden=!hj;$('#now').hidden=!hj;$('#focard').hidden=!hj;
   if(pn)renderPainel();renderRec();renderAvisos();if(drawerId)renderDrawer();
   $('#conn').textContent=owner?`Conectada ao GitHub: ${GH_OWNER}/${DATA_REPO} (dados) e ${GH_OWNER}/${SITE_REPO} (acompanhamento).`:'';
   const atr=owner?S.tarefas.filter(t=>!t.feita&&((t.foco&&t.foco<k)||(!t.foco&&t.prazo&&t.prazo>='2000'&&t.prazo<k))):[];
@@ -678,7 +699,7 @@ const hhmm=h=>{const m=Math.round(h*60);return`${String(Math.floor(m/60)).padSta
 function timeEditor(t,i){const id=esc(t.id);return`<div class="tedit"><label>Começa<input type="time" id="hti" value="${hhmm(i.a)}"></label><label>Termina<input type="time" id="htf" value="${hhmm(i.b)}"></label><button class="btn" data-hsv="${id}">Salvar horário</button>${t.hora?`<button class="btn ghost" data-hau="${id}">Voltar ao automático</button>`:''}<button class="btn ghost" data-hcx="1">Cancelar</button></div>`}
 const STS={andamento:{n:'Em andamento',c:'#fdab3d'},iniciar:{n:'A iniciar',c:'#a5a7b4'},parado:{n:'Parado',c:'#e2445c'},feito:{n:'Finalizado',c:'#00c875'}};
 const PRC={alta:{n:'Alta',c:'#401694'},media:{n:'Média',c:'#5559df'},baixa:{n:'Baixa',c:'#579bfc'}};
-const VIEWS=['hoje','quadro','painel','conteudo'];let afil='',drawerId=null,view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje',bview='tabela',bq='',collapsed=new Set(),openMonB=null,popFor=null;
+const VIEWS=['hoje','quadro','painel','conteudo','comercial'];let afil='',drawerId=null,view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje',bview='tabela',bq='',collapsed=new Set(),openMonB=null,popFor=null;
 const stK=t=>t.feita?'feito':(STS[t.status]?t.status:'iniciar');
 function setStatus(t,s){if(s==='feito'){if(!t.feita){t.feita=true;t.feitaEm=new Date().toISOString()}}else{t.feita=false;t.feitaEm='';t.status=s}}
 const normTxt=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -726,7 +747,7 @@ function renderDrawer(){const dr=$('#drawer');const t=S.tarefas.find(x=>x.id===d
     <span>Solicitante</span><input type="text" data-dsol="${id}" value="${esc(t.solic||'')}" placeholder="Quem pediu?" aria-label="Solicitante">
     <span>Prazo</span><input type="date" data-bprazo="${id}" value="${esc(t.prazo||'')}" aria-label="Prazo">
     <span>Tempo</span><span>${t.min?esc(dur(t.min))+' estimado':'sem estimativa'}${t.real?` · ${esc(dur(t.real))} de foco registrado`:''}</span>
-    ${t.feita?`<span>Concluída</span><span>${esc(fdt(t.feitaEm))}</span>`:''}${t.rec?`<span>Recorrência</span><span>↻ criada automaticamente</span>`:''}${t.post&&S.posts.find(p=>p.id===t.post)?`<span>Post</span><span><button class="ico" style="color:var(--lavink);padding:0" data-pop="${esc(t.post)}">📣 ${esc(S.posts.find(p=>p.id===t.post).titulo||'Abrir post')}</button></span>`:''}
+    ${t.feita?`<span>Concluída</span><span>${esc(fdt(t.feitaEm))}</span>`:''}${ehCom(t)?`<span>Frente</span><select data-dfrente="${id}" aria-label="Frente comercial"${owner?'':' disabled'}>${FRENTES.map(f=>`<option value="${f.id}"${frenteDe(t)===f.id?' selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}${t.rec?`<span>Recorrência</span><span>↻ criada automaticamente</span>`:''}${t.post&&S.posts.find(p=>p.id===t.post)?`<span>Post</span><span><button class="ico" style="color:var(--lavink);padding:0" data-pop="${esc(t.post)}">📣 ${esc(S.posts.find(p=>p.id===t.post).titulo||'Abrir post')}</button></span>`:''}
   </div>
   <h3>Passos</h3>${stepsHtml(t)}
   <h3>Atualizações e comentários</h3>
@@ -763,6 +784,29 @@ function renderPainel(){const k=hoje(),now=new Date(),dow=(now.getDay()+6)%7,ini
   <div class="pgrid"><section class="card"><h2>Entregas por semana</h2><div class="wbars">${semanas.map(s=>`<div class="wb"><i style="height:${s.n/mx*100}%"></i><b>${s.n}</b><span>${s.l}</span></div>`).join('')}</div></section>
   <section class="card"><h2>Entregas do mês por área</h2>${porArea.map(x=>`<div class="hb"><span>${esc(x.a.n)}</span><div><i style="width:${x.n/ma*100}%;background:${esc(x.a.c)}"></i></div><b>${x.n}</b></div>`).join('')||'<p class="empty">Ainda sem entregas neste mês.</p>'}</section></div>
   <section class="card"><h2>Tempo previsto x tempo real <small>registrado pelo timer de foco</small></h2>${desv.length?`<p class="hint">Estas levaram bem mais do que o previsto. Vale aumentar a estimativa das próximas parecidas:</p><ul>${desv.map(t=>`<li class="brow"><span class="grow">${esc(t.titulo)}</span><span class="meta" style="display:inline">previsto ${esc(dur(t.min))} · real ${esc(dur(t.real))}</span></li>`).join('')}</ul>`:'<p class="hint">Quando você usar o ▶ Focar numa demanda, o tempo fica registrado aqui. Com o tempo, dá para ver quanto cada tipo de tarefa realmente leva.</p>'}</section>`}
+/* Gestão comercial */
+const FRENTES=[{id:'processos',n:'Processos e playbook',d:'Funil, etapas, scripts, cadências e SLA com marketing'},{id:'crm',n:'CRM e dados',d:'Higiene do CRM, campos, integrações e automações'},{id:'metas',n:'Metas e forecast',d:'Metas, previsão, comissionamento e acompanhamento'},{id:'time',n:'Time e treinamento',d:'Onboarding, capacitação e rotina do time'},{id:'materiais',n:'Materiais e propostas',d:'Apresentações, propostas, tabelas e argumentos de venda'},{id:'analises',n:'Análises e relatórios',d:'Conversão, gargalos, perdas e relatórios de resultado'},{id:'rituais',n:'Rituais e reuniões',d:'Reunião de pipeline, 1:1, alinhamentos'},{id:'outros',n:'Outros',d:''}];
+const ehCom=t=>t.area==='comercial'||t.area==='crm';
+const frenteDe=t=>FRENTES.some(f=>f.id===t.frente)?t.frente:(t.area==='crm'?'crm':'outros');
+let comfil='abertas';
+function renderComercial(){const k=hoje(),mes=k.slice(0,7),all=S.tarefas.filter(ehCom),ab=all.filter(t=>!t.feita);
+  const sel=$('#comf');if(!sel.options.length)sel.innerHTML=FRENTES.map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join('');
+  const venc=ab.filter(t=>t.prazo&&t.prazo>='2000'&&t.prazo<k),par=ab.filter(t=>stK(t)==='parado'),and=ab.filter(t=>stK(t)==='andamento');
+  const loc=t=>t.feitaEm?iso(new Date(t.feitaEm)):'',fm=all.filter(t=>t.feita&&loc(t).slice(0,7)===mes);
+  const kp=(n,l,sub='')=>`<div class="kpi"><b>${n}</b><span>${l}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+  $('#comkpi').innerHTML=`<div class="ckp">${kp(ab.length,'demandas abertas',ab.filter(t=>t.prio==='alta').length+' de prioridade alta')}${kp(and.length,'em andamento')}${kp(par.length,'paradas',par.length?'veja o que está travando':'')}${kp(venc.length,'com prazo vencido')}${kp(fm.length,'entregues no mês')}</div>`;
+  $('#comtabs').innerHTML=[['abertas','Abertas'],['finalizadas','Finalizadas no mês']].map(([v,n])=>`<button class="tab${comfil===v?' on':''}" data-comfil="${v}">${n}</button>`).join('');
+  const lista=comfil==='abertas'?ab:fm,ordem=t=>(t.feita?'':(stK(t)==='parado'?'0':stK(t)==='andamento'?'1':'2'))+({alta:'0',media:'1',baixa:'2'}[t.prio]||'1')+(t.prazo&&t.prazo>='2000'?t.prazo:'9999');
+  const card=t=>{const s=stK(t),late=!t.feita&&t.prazo&&t.prazo>='2000'&&t.prazo<k;return`<div class="ccard" style="--pc:${(PRC[t.prio]||PRC.media).c}"><button class="tl2" data-dr="${esc(t.id)}">${esc(t.titulo)}</button><div class="cm2"><button class="pillb" style="background:${STS[s].c}" data-pick="status" data-id="${esc(t.id)}">${STS[s].n}</button>${t.prazo&&t.prazo>='2000'?`<span class="${late?'late':''}">${late?'⚠ ':''}prazo ${esc(t.prazo.slice(8))}/${esc(t.prazo.slice(5,7))}</span>`:'<span>sem prazo</span>'}${t.solic?`<span>· ${esc(t.solic)}</span>`:''}${(t.coments||[]).length?`<span>· 💬 ${(t.coments||[]).length}</span>`:''}</div></div>`};
+  const cols=FRENTES.map(f=>({f,ts:lista.filter(t=>frenteDe(t)===f.id).sort((a,b)=>ordem(a).localeCompare(ordem(b)))})).filter(x=>x.ts.length||(comfil==='abertas'&&x.f.id!=='outros'));
+  const prox=ab.filter(t=>t.prazo&&t.prazo>='2000'&&t.prazo>=k&&t.prazo<=addD(k,7)).sort((a,b)=>a.prazo.localeCompare(b.prazo));
+  $('#combody').innerHTML=`<div class="fgrid">${cols.map(x=>`<section class="fcol"><h3>${esc(x.f.n)} <small>${x.ts.length}</small></h3>${x.f.d?`<p class="fdesc">${esc(x.f.d)}</p>`:''}${x.ts.map(card).join('')||'<p class="empty" style="margin:0;font-size:13px">Nada aqui por enquanto.</p>'}</section>`).join('')}</div>`+
+    (comfil==='abertas'?`<section class="card cprox"><h2>Próximos 7 dias <small>prazos da gestão comercial</small></h2>${prox.length?prox.map(t=>`<div class="brow"><span class="time">${esc(t.prazo.slice(8))}/${esc(t.prazo.slice(5,7))}</span><span class="grow"><button class="ico" style="color:var(--ink);padding:0;text-align:left" data-dr="${esc(t.id)}">${esc(t.titulo)}</button> <span class="meta" style="display:inline">${esc(FRENTES.find(f=>f.id===frenteDe(t)).n)}</span></span></div>`).join(''):'<p class="hint">Nenhum prazo comercial nos próximos 7 dias.</p>'}</section>`:'')}
+document.addEventListener('click',e=>{const cf=e.target.closest('[data-comfil]');if(cf){comfil=cf.dataset.comfil;renderComercial()}});
+$('#fcom').addEventListener('submit',e=>{e.preventDefault();if(!owner)return;const v=$('#comt').value.trim();if(!v)return;const id=uid(),pz=$('#comd').value;
+  S.tarefas.push({id,titulo:v.slice(0,140),prio:$('#comp').value,prazo:/^20\d\d-/.test(pz)?pz:'',feita:false,criada:hoje(),passos:[],status:'iniciar',area:'comercial',frente:$('#comf').value});
+  $('#comt').value='';$('#comd').value='';novo=id;render();save();toast('Demanda comercial criada. Ela também está no Quadro.',()=>{S.tarefas=S.tarefas.filter(x=>x.id!==id);render()})});
+document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.dfrente;if(!f||!owner)return;const t=S.tarefas.find(x=>x.id===f);if(t){t.frente=e.target.value;if(view==='comercial')renderComercial();save()}});
 /* Conteúdo: cronograma de posts */
 const REDES=[{id:'ig',n:'Instagram',s:'IG',c:'#d6246e'},{id:'fb',n:'Facebook',s:'FB',c:'#1877f2'},{id:'li',n:'LinkedIn',s:'IN',c:'#0a66c2'},{id:'tt',n:'TikTok',s:'TT',c:'#4b4b57'},{id:'yt',n:'YouTube',s:'YT',c:'#e01e1e'},{id:'blog',n:'Blog',s:'Blog',c:'#e8762f'},{id:'wa',n:'WhatsApp',s:'WA',c:'#1fa855'},{id:'gmn',n:'Google Meu Negócio',s:'GMN',c:'#2f8f4e'}];
 const PST={ideia:{n:'Ideia',c:'#8d8f9c'},roteiro:{n:'Roteiro / copy',c:'#3d7be0'},design:{n:'Design / produção',c:'#9a52d6'},aprovacao:{n:'Em aprovação',c:'#d98a12'},agendado:{n:'Agendado',c:'#0077aa'},publicado:{n:'Publicado',c:'#00a862'}};
