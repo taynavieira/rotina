@@ -147,3 +147,17 @@ test('gestão comercial: cria por frente, aparece no quadro e para quem acompanh
   assert.strictEqual(v.getComputedStyle(v.document.querySelector('#fcom')).display, 'none');
   assert.deepStrictEqual(w.erros, []); assert.deepStrictEqual(v.erros, []);
 });
+
+test('conteúdo: etiqueta no post, filtro e lista', async () => {
+  const srv = novo(); const w = ab(srv, TOKEN); await espera(150); const d = w.document;
+  d.querySelector('[data-view="conteudo"]').click(); d.querySelector('#conteudo [data-pnew=""]').click();
+  const t = d.querySelector('#pdbody [data-pf="titulo"]'); t.value = 'Newsletter dezembro'; t.dispatchEvent(new w.Event('input', { bubbles: true }));
+  const sel = d.querySelector('#pdbody [data-pf="area"]'); assert.match(sel.textContent, /Email Marketing[\s\S]*Planejamento[\s\S]*Estratégia/);
+  sel.value = 'email'; sel.dispatchEvent(new w.Event('change', { bubbles: true }));
+  assert.strictEqual(w.eval('__rotina.S.posts[0].area'), 'email');
+  d.querySelector('[data-pdclose]').click();
+  assert.match(d.querySelector('.ctray').textContent, /Email Marketing/);
+  d.querySelector('[data-caf="planejamento"]').click(); assert.doesNotMatch(d.querySelector('.ctray').textContent, /Newsletter/);
+  d.querySelector('[data-caf="email"]').click(); assert.match(d.querySelector('.ctray').textContent, /Newsletter/);
+  assert.deepStrictEqual(w.erros, []);
+});
