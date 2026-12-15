@@ -4,12 +4,14 @@ const { JSDOM } = require('jsdom');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-function servidor(arquivos) {
+function servidor(arquivos, agenda) {
   const files = {}; // chave repo/path@branch -> {content(base64), sha}
   for (const [k, v] of Object.entries(arquivos)) files[k] = { content: Buffer.from(JSON.stringify(v)).toString('base64'), sha: crypto.randomUUID() };
   const log = [];
   async function fetchMock(url, opt = {}) {
-    const u = new URL(url); const m = u.pathname.match(/^\/repos\/([^/]+)\/([^/]+)\/contents\/(.+)$/);
+    const u = new URL(url);
+    if (u.hostname === 'script.google.com') { log.push('AGENDA ' + u.searchParams.get('k')); return agenda ? resp(200, agenda(u.searchParams.get('k'))) : resp(404, {}); }
+    const m = u.pathname.match(/^\/repos\/([^/]+)\/([^/]+)\/contents\/(.+)$/);
     const auth = (opt.headers || {}).Authorization;
     if (!m) return resp(404, {});
     const [, owner, repo, p] = m; const branch = u.searchParams.get('ref') || 'main';

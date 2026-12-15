@@ -161,3 +161,67 @@ test('conteúdo: etiqueta no post, filtro e lista', async () => {
   d.querySelector('[data-caf="email"]').click(); assert.match(d.querySelector('.ctray').textContent, /Newsletter/);
   assert.deepStrictEqual(w.erros, []);
 });
+
+test('Google Agenda: compromissos no dia, tarefas em volta, privacidade e em andamento', async () => {
+  const n = new Date(); const y = n.getFullYear(), mo = n.getMonth(), da = n.getDate();
+  const hj = `${y}-${String(mo + 1).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
+  const amanha = new Date(y, mo, da + 1); const am = `${amanha.getFullYear()}-${String(amanha.getMonth() + 1).padStart(2, '0')}-${String(amanha.getDate()).padStart(2, '0')}`;
+  const URL_AG = 'https://script.google.com/macros/s/AKfyTESTE123/exec';
+  const d0 = JSON.parse(JSON.stringify(dados));
+  d0.gcal = { url: URL_AG, k: 'chave-secreta-de-teste-123456' };
+  d0.tarefas.push({ id: 'tp', titulo: 'Tarefa no pico', prio: 'media', feita: false, criada: hj, min: 60, energia: 'foco', periodo: 'pico', ord: 0, foco: hj });
+  d0.tarefas.push({ id: 'ta', titulo: 'Em andamento sem dia', prio: 'alta', feita: false, criada: hj, status: 'andamento' });
+  const evs = [
+    { id: 'e1', t: 'Entrevista com Teste', ini: new Date(y, mo, da, 9, 0).getTime(), fim: new Date(y, mo, da, 10, 0).getTime(), meet: 'https://meet.google.com/abc-defg-hij' },
+    { id: 'e2', t: 'Feriado de teste', dia: true, di: hj, df: am },
+    { id: 'lixo', t: 'sem horário' },
+  ];
+  const srv = servidor({ 'rotina-dados/dados.json@main': d0, 'rotina/publico.json@dados': { atualizado: '2026-11-30T10:00:00Z', tarefas: [] } },
+    (k) => (k === 'chave-secreta-de-teste-123456' ? { ok: true, eventos: evs } : { ok: false, erro: 'chave' }));
+  const w = ab(srv, TOKEN); await espera(300); const d = w.document;
+  assert.deepStrictEqual(w.erros, []);
+  assert.strictEqual(w.eval('__rotina.AG.evs.length'), 2, 'descarta evento sem horário');
+  const tl = d.querySelector('#tl');
+  const ev = [...tl.querySelectorAll('li.it')].find((li) => /Entrevista com Teste/.test(li.textContent));
+  assert.ok(ev, 'compromisso aparece na linha do dia'); assert.match(ev.textContent, /📅/); assert.strictEqual(ev.querySelector('.tm').textContent, '9h');
+  assert.ok(ev.querySelector('a[href="https://meet.google.com/abc-defg-hij"]'));
+  const tp = [...tl.querySelectorAll('li.it')].find((li) => /Tarefa no pico/.test(li.textContent));
+  assert.strictEqual(tp.querySelector('.tm').textContent, '10h', 'tarefa se encaixa depois do compromisso');
+  assert.match(d.querySelector('#hjagenda').textContent, /Feriado de teste/);
+  assert.match(d.querySelector('#agst').textContent, /Conectada ao Google Agenda/);
+  // em andamento fora do plano
+  const btn = d.querySelector('#hjand [data-andhj="ta"]'); assert.ok(btn, 'faixa de em andamento');
+  btn.click(); assert.strictEqual(w.eval(`__rotina.S.tarefas.find(t=>t.id==='ta').foco`), hj);
+  assert.strictEqual(d.querySelector('#hjand [data-andhj="ta"]'), null);
+  await espera(2200);
+  const priv = srv.ler('rotina-dados/dados.json@main'); assert.ok(!JSON.stringify(priv).includes('Entrevista com Teste'), 'eventos não vão para o dados.json');
+  const pub = srv.ler('rotina/publico.json@dados');
+  assert.ok(pub.agenda.some((e) => e.t === 'Compromisso' && e.ini === evs[0].ini), 'publica só o horário ocupado');
+  assert.ok(!JSON.stringify(pub).includes('Entrevista') && !JSON.stringify(pub).includes('Feriado') && !JSON.stringify(pub).includes('chave-secreta') && !JSON.stringify(pub).includes('script.google'));
+  // quem acompanha vê o horário ocupado e a tarefa no mesmo lugar
+  const v = ab(srv, null); await espera(200); const vt = v.document.querySelector('#tl');
+  assert.ok([...vt.querySelectorAll('li.it')].some((li) => /Compromisso/.test(li.textContent) && li.querySelector('.tm').textContent === '9h'));
+  assert.strictEqual([...vt.querySelectorAll('li.it')].find((li) => /Tarefa no pico/.test(li.textContent)).querySelector('.tm').textContent, '10h');
+  assert.ok(!srv.log.some((l) => l.startsWith('AGENDA') && l.includes('null')), 'quem acompanha não chama a ponte');
+  // opção de mostrar nomes
+  const ck = d.querySelector('#agnomes'); ck.checked = true; ck.dispatchEvent(new w.Event('change', { bubbles: true }));
+  await espera(2200); assert.ok(srv.ler('rotina/publico.json@dados').agenda.some((e) => e.t === 'Entrevista com Teste'));
+  assert.deepStrictEqual(w.erros, []); assert.deepStrictEqual(v.erros, []);
+});
+
+test('Google Agenda: conectar pelo formulário e chave recusada', async () => {
+  let recebida = null;
+  const srv = servidor({ 'rotina-dados/dados.json@main': dados, 'rotina/publico.json@dados': { atualizado: '2026-11-30T10:00:00Z', tarefas: [] } },
+    (k) => { if (!recebida) recebida = k; return k === recebida ? { ok: true, eventos: [] } : { ok: false, erro: 'chave' }; });
+  const w = ab(srv, TOKEN); await espera(200); const d = w.document;
+  assert.match(d.querySelector('#agst').textContent, /Ainda não conectada/);
+  d.querySelector('#agurl').value = 'https://exemplo.com/x'; d.querySelector('#fag').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  assert.ok(!w.eval('__rotina.S.gcal.url'), 'recusa endereço que não é da ponte');
+  d.querySelector('#agurl').value = 'https://script.google.com/macros/s/AKfyOK_99/exec'; d.querySelector('#fag').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  await espera(200);
+  const k = w.eval('__rotina.S.gcal.k'); assert.ok(k && k.length >= 20); assert.strictEqual(recebida, k);
+  assert.match(d.querySelector('#agst').textContent, /Conectada/);
+  w.eval('__rotina.S.gcal.k="outra-chave-qualquer-1234567"'); await w.eval('__rotina.agFetch(true)');
+  assert.match(d.querySelector('#agst').textContent, /recusou a chave/);
+  assert.deepStrictEqual(w.erros, []);
+});

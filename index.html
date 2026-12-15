@@ -330,6 +330,8 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
 .ctab tr[data-pop]{cursor:pointer}.ctab tr[data-pop]:hover td{background:var(--soft)}
 .spill{display:inline-block;border-radius:99px;padding:2px 10px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
 .hjp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--c-fixo);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:600;font-size:15px}
+.hja{background:var(--c-foco);gap:8px}.hja .ch{background:color-mix(in srgb,var(--panel) 75%,transparent);text-align:left}
+a.ch,a.btn{text-decoration:none;display:inline-flex;align-items:center}.agck{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:8px}.agck input{min-height:0;width:18px;height:18px}
 .ro .cadd,.ro #conteudo [data-pnew],.ro #pdbody .pedit{display:none!important}.ro .pch{cursor:pointer}
 @media(max-width:700px){#cfil{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#cfil>*{flex:none}.ckp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ckp .kpi{padding:8px;border-radius:12px}.ckp .kpi b{font-size:20px}.ckp .kpi span{font-size:11px;line-height:1.2}.ckp .kpi small{display:none}.cday .cadd{display:none}.cday{cursor:pointer}.ctab thead{display:none}.ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}.ctab tr{border-bottom:1px solid var(--line);padding:6px 0}.ctab td{border:0;padding:2px 12px}.cgrid{gap:3px}.cday{min-height:78px;padding:4px;border-radius:10px}.pch{font-size:11px;padding:3px 4px}.pch span{display:none}.cwd{font-size:10px;padding:0}.cnav b{min-width:0;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -393,7 +395,7 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
     <div class="col">
       <section class="card">
         <h2>Meu dia <button class="btn ai" id="aiplan" hidden>✨ Organizar com IA</button></h2>
-        <div id="replan"></div><div id="hjposts"></div>
+        <div id="replan"></div><div id="hjagenda"></div><div id="hjand"></div><div id="hjposts"></div>
         <div class="tabs" id="dtabs"></div>
         <p class="sum" id="dsum"></p>
         <ul class="tl" id="tl"></ul>
@@ -432,6 +434,12 @@ details.cfg summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44p
             <select id="rarea" aria-label="Área"></select>
             <button class="btn">Adicionar</button>
           </form>
+          <h3>Google Agenda</h3>
+          <p class="hint" id="agst"></p>
+          <form id="fag" class="add"><input type="url" id="agurl" placeholder="https://script.google.com/macros/s/…/exec" aria-label="Endereço da ponte do Google Agenda"><button class="btn">Conectar</button></form>
+          <div class="lrow" id="agbtns" hidden><button class="btn ghost" type="button" id="agsync">Atualizar agora</button><button class="btn ghost" type="button" id="agoff">Desconectar</button></div>
+          <label class="agck" id="agnl" hidden><input type="checkbox" id="agnomes"> Mostrar o nome dos compromissos para quem acompanha</label>
+          <p class="hint">Os compromissos do Google Agenda entram na linha do dia e as tarefas se encaixam em volta deles. Para conectar, siga o passo a passo do arquivo <a href="https://github.com/taynavieira/rotina/blob/main/agenda.gs" target="_blank" rel="noopener">agenda.gs</a> (uns 5 minutos, uma vez só; vale para todos os aparelhos). O app só lê a agenda, nunca altera.</p>
           <h3>Avisos</h3>
           <p class="hint">Aviso 5 minutos antes e na hora de cada tarefa, nas pausas, no almoço e no começo e fim do pico de foco. Funciona com o app aberto, mesmo minimizado. Ligue em cada aparelho.</p>
           <button class="btn ghost" id="bavisos" type="button">🔕 Ligar avisos neste aparelho</button>
@@ -510,7 +518,7 @@ const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return
 const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60+n.getSeconds()/3600};
 const status=t=>{$('#status').textContent=t};
 const AREAS0=[{id:'conteudo',n:'Conteúdo',c:'#e2445c'},{id:'video',n:'Vídeo',c:'#a25ddc'},{id:'ml',n:'Mercado Livre',c:'#fdab3d'},{id:'crm',n:'CRM/RevOps',c:'#0086c0'},{id:'eventos',n:'Eventos',c:'#00c875'},{id:'site',n:'Site',c:'#579bfc'},{id:'gestao',n:'Gestão',c:'#784bd1'},{id:'comercial',n:'Comercial',c:'#037f4c'},{id:'email',n:'Email Marketing',c:'#ff5ac4'},{id:'planejamento',n:'Planejamento',c:'#9cd326'},{id:'estrategia',n:'Estratégia',c:'#cab641'}];
-const norm=d=>({posts:Array.isArray(d?.posts)?d.posts:[],notas:d&&typeof d.notas==='object'&&d.notas&&!Array.isArray(d.notas)?d.notas:{},recorrentes:Array.isArray(d?.recorrentes)?d.recorrentes:[],areas:(a=>a.some(x=>x.id==='comercial')?a:[...a,{id:'comercial',n:'Comercial',c:'#037f4c'}])(Array.isArray(d?.areas)&&d.areas.length?d.areas:AREAS0.map(x=>({...x}))),ideias:Array.isArray(d?.ideias)?d.ideias:[],blocos:Array.isArray(d?.blocos)?d.blocos:[],tarefas:Array.isArray(d?.tarefas)?d.tarefas:[],habitos:Array.isArray(d?.habitos)?d.habitos:[],dias:d&&typeof d.dias==='object'&&d.dias?d.dias:{},ritmo:d&&typeof d.ritmo==='object'&&d.ritmo?d.ritmo:{}});
+const norm=d=>({posts:Array.isArray(d?.posts)?d.posts:[],notas:d&&typeof d.notas==='object'&&d.notas&&!Array.isArray(d.notas)?d.notas:{},recorrentes:Array.isArray(d?.recorrentes)?d.recorrentes:[],areas:(a=>a.some(x=>x.id==='comercial')?a:[...a,{id:'comercial',n:'Comercial',c:'#037f4c'}])(Array.isArray(d?.areas)&&d.areas.length?d.areas:AREAS0.map(x=>({...x}))),ideias:Array.isArray(d?.ideias)?d.ideias:[],blocos:Array.isArray(d?.blocos)?d.blocos:[],tarefas:Array.isArray(d?.tarefas)?d.tarefas:[],habitos:Array.isArray(d?.habitos)?d.habitos:[],dias:d&&typeof d.dias==='object'&&d.dias?d.dias:{},ritmo:d&&typeof d.ritmo==='object'&&d.ritmo?d.ritmo:{},gcal:d&&typeof d.gcal==='object'&&d.gcal&&!Array.isArray(d.gcal)?d.gcal:{}});
 const dia=k=>S.dias[k]||(S.dias[k]={habitos:[],nota:''});
 const ritmo=()=>Object.assign({remedio:'08:00',inicio:90,pico:240,almoco:'13:00',almocoFim:'14:00'},S.ritmo||{});
 const estado=k=>S.dias[k||hoje()]?.estado||'';
@@ -542,9 +550,9 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function mergeArr(b,l,r){const B=new Map((b||[]).map(x=>[x.id,x])),L=new Map((l||[]).map(x=>[x.id,x])),R=new Map((r||[]).map(x=>[x.id,x]));const ids=[...new Set([...(r||[]).map(x=>x.id),...(l||[]).map(x=>x.id)])];const out=[];
   for(const id of ids){const bi=B.get(id),li=L.get(id),ri=R.get(id);let v;if(same(li,bi))v=ri;else if(same(ri,bi))v=li;else v=li===undefined?ri:li;if(v!==undefined)out.push(v)}return out}
 function mergeObj(b,l,r){b=b||{};l=l||{};r=r||{};const out={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const bi=b[k],li=l[k],ri=r[k];let v;if(same(li,bi))v=ri;else if(same(ri,bi))v=li;else v=li===undefined?ri:li;if(v!==undefined)out[k]=v}return out}
-function merge3(b,l,r){b=b||{};const o={};for(const k of ['blocos','tarefas','habitos','ideias','recorrentes','areas','posts'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['dias','notas'])o[k]=mergeObj(b[k],l[k],r[k]);o.ritmo=same(l.ritmo,b.ritmo)?r.ritmo:l.ritmo;return norm(o)}
+function merge3(b,l,r){b=b||{};const o={};for(const k of ['blocos','tarefas','habitos','ideias','recorrentes','areas','posts'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['dias','notas'])o[k]=mergeObj(b[k],l[k],r[k]);o.ritmo=same(l.ritmo,b.ritmo)?r.ritmo:l.ritmo;o.gcal=same(l.gcal,b.gcal)?r.gcal:l.gcal;return norm(o)}
 function publico(){const keep=['id','titulo','prio','prazo','feita','feitaEm','foco','periodo','ord','min','energia','emo','hora','status','area','solic','coments','passos','real','rec','criada','frente'];
-  const R=ritmo();return{atualizado:new Date().toISOString(),blocos:S.blocos,r:{a:R.remedio,b:R.inicio,c:R.pico,d:R.almoco,e:R.almocoFim},areas:S.areas,posts:S.posts.map(x=>Object.fromEntries(Object.entries(x).filter(([k])=>['id','titulo','data','hora','redes','formato','status','campanha','area'].includes(k)))),tarefas:S.tarefas.map(t=>Object.fromEntries(Object.entries(t).filter(([k])=>keep.includes(k))))}}
+  const R=ritmo();return{atualizado:new Date().toISOString(),agenda:agPub(),blocos:S.blocos,r:{a:R.remedio,b:R.inicio,c:R.pico,d:R.almoco,e:R.almocoFim},areas:S.areas,posts:S.posts.map(x=>Object.fromEntries(Object.entries(x).filter(([k])=>['id','titulo','data','hora','redes','formato','status','campanha','area'].includes(k)))),tarefas:S.tarefas.map(t=>Object.fromEntries(Object.entries(t).filter(([k])=>keep.includes(k))))}}
 function save(){if(!owner||!token)return;pend=true;clearTimeout(timer);timer=setTimeout(flush,1500);status('Alterações a salvar…')}
 async function flush(){
   if(writing){dirty=true;return}
@@ -552,7 +560,7 @@ async function flush(){
   const corte=iso(new Date(Date.now()-120*864e5));for(const k of Object.keys(S.dias))if(k<corte)delete S.dias[k];for(const k of Object.keys(S.notas))if(k<corte)delete S.notas[k];
   try{
     for(let tent=0;tent<3;tent++){
-      try{const snap=clone(S);sha=await putFile(DATA_REPO,'dados.json',snap,sha,'Rotina: atualização');base=snap;etag=null;break}
+      try{const snap=clone(S);if(sha&&base&&same(snap,base))break;sha=await putFile(DATA_REPO,'dados.json',snap,sha,'Rotina: atualização');base=snap;etag=null;break}
       catch(e){if(e.status!==409&&e.status!==422)throw e;const rem=await getFile(DATA_REPO,'dados.json');if(rem.missing){sha=null;continue}S=merge3(base,S,norm(rem.json));base=norm(rem.json);sha=rem.sha;render()}
     }
     const pub=publico(),pubKey=JSON.stringify({...pub,atualizado:0});
@@ -566,9 +574,40 @@ async function puxar(){ // busca mudanças feitas em outro aparelho
   try{if(owner&&token){const r=await getFile(DATA_REPO,'dados.json',null,true);if(r.json){const rem=norm(r.json);etag=r.etag;if(sha!==r.sha){S=merge3(base,S,rem);base=rem;sha=r.sha;render()}}}
       else{const r=await getFile(SITE_REPO,'publico.json',PUB_BRANCH,true);if(r.json){etag=r.etag;S=fromPub(r.json);render();if(r.json.atualizado)status('Acompanhando ao vivo · atualizado às '+new Date(r.json.atualizado).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}}}
   catch(e){}syncing=false}
-function fromPub(p){return norm({blocos:p.blocos||[],tarefas:p.tarefas||[],areas:p.areas||[],ritmo:p.r?{remedio:p.r.a,inicio:p.r.b,pico:p.r.c,almoco:p.r.d,almocoFim:p.r.e}:{},habitos:[],ideias:[],posts:Array.isArray(p.posts)?p.posts:[],dias:{},notas:{}})}
+function fromPub(p){AGV=Array.isArray(p.agenda)?p.agenda.filter(agOk):[];return norm({blocos:p.blocos||[],tarefas:p.tarefas||[],areas:p.areas||[],ritmo:p.r?{remedio:p.r.a,inicio:p.r.b,pico:p.r.c,almoco:p.r.d,almocoFim:p.r.e}:{},habitos:[],ideias:[],posts:Array.isArray(p.posts)?p.posts:[],dias:{},notas:{}})}
 function toast(msg,fn,label){undo=fn;$('#tmsg').textContent=msg;$('#tundo').hidden=!fn;$('#tundo').textContent=label||'Desfazer';$('#toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('show');undo=null},6000)}
 function prazoTxt(p){if(!p)return'';const h=hoje();if(p<h)return'<span class="late">passou do prazo, replaneje sem culpa</span>';if(p===h)return'<span class="soon">vence hoje</span>';if(p===addD(h,1))return'<span>vence amanhã</span>';return`<span>até ${p.slice(8)}/${p.slice(5,7)}</span>`}
+
+/* ===== Google Agenda =====
+   Lido por uma ponte do Google Apps Script (agenda.gs) feita na conta da Tayná. O endereço e a chave ficam só no dados.json privado.
+   Para quem acompanha, o publico.json leva só os horários ocupados (o nome, apenas se ela ligar a opção). */
+const AGK='rotina_agenda';
+let AG={evs:[],em:0,erro:''},AGV=null,agBusy=false,agLast=null;
+const agOk=e=>e&&typeof e==='object'&&(e.dia?/^\d{4}-\d\d-\d\d$/.test(e.di)&&/^\d{4}-\d\d-\d\d$/.test(e.df):Number.isFinite(e.ini)&&Number.isFinite(e.fim)&&e.fim>e.ini);
+const agLimpa=e=>({id:String(e.id||uid()).slice(0,200),t:String(e.t||'Compromisso').slice(0,200),...(e.dia?{dia:true,di:e.di,df:e.df}:{ini:+e.ini,fim:+e.fim}),...(/^https:\/\/\S+$/.test(e.meet||'')?{meet:String(e.meet).slice(0,300)}:{}),...(e.local?{local:String(e.local).slice(0,200)}:{}),...(e.cal?{cal:String(e.cal).slice(0,100)}:{})});
+try{const c=JSON.parse(localStorage.getItem(AGK)||'null');if(c&&Array.isArray(c.evs))AG={evs:c.evs.filter(agOk),em:+c.em||0,erro:''}}catch(e){}
+const agOn=()=>!!(S.gcal&&S.gcal.url);
+const agEvs=()=>owner?(agOn()?AG.evs:[]):(AGV||[]);
+function agDia(k){const d0=new Date(k+'T00:00:00').getTime(),d1=new Date(addD(k,1)+'T00:00:00').getTime();
+  return agEvs().filter(e=>!e.dia&&e.ini<d1&&e.fim>d0).map(e=>({a:Math.max(0,(e.ini-d0)/36e5),b:Math.min(24,(e.fim-d0)/36e5),e})).filter(x=>x.b-x.a>0.01)}
+const agDiaTodo=k=>agEvs().filter(e=>e.dia&&e.di<=k&&k<e.df);
+function agPub(){if(!owner||!agOn())return[];const nm=!!S.gcal.nomes,lim=Date.now()-864e5;
+  return AG.evs.filter(e=>e.dia?nm:e.fim>lim).map(e=>e.dia?{id:e.id,t:e.t,dia:true,di:e.di,df:e.df}:{id:e.id,t:nm?e.t:'Compromisso',ini:e.ini,fim:e.fim})}
+function agPubCheck(){if(!owner||!token)return;const k=JSON.stringify(agPub());if(k!==agLast){agLast=k;save()}}
+async function agFetch(force){if(!owner||!agOn()||agBusy)return;if(!force&&Date.now()-AG.em<4*60e3)return;agBusy=true;
+  try{const u=S.gcal.url+(S.gcal.url.includes('?')?'&':'?')+'k='+encodeURIComponent(S.gcal.k||'');const r=await fetch(u,{cache:'no-store'});const j=await r.json();
+    if(j&&j.ok&&Array.isArray(j.eventos)){AG={evs:j.eventos.filter(agOk).map(agLimpa),em:Date.now(),erro:''};try{localStorage.setItem(AGK,JSON.stringify(AG))}catch(e){}}
+    else AG={...AG,erro:j&&j.erro==='chave'?'chave':'resp'}}
+  catch(e){AG={...AG,erro:navigator.onLine===false?'off':'rede'}}
+  agBusy=false;render();agPubCheck()}
+function agStatus(){if(!agOn())return'Ainda não conectada. Com a agenda conectada, reuniões e compromissos aparecem no seu dia e as tarefas se ajustam em volta.';
+  const quando=AG.em?new Date(AG.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+  if(AG.erro==='chave')return'A ponte recusou a chave deste app. No Apps Script, rode resetarChave() e toque em Atualizar agora.';
+  if(AG.erro==='off')return'Sem internet. Mostrando a agenda guardada'+(quando?` (de ${quando})`:'')+'.';
+  if(AG.erro)return'Não consegui ler a agenda. Confira se a implantação está como App da Web, com acesso para "Qualquer pessoa".'+(quando?` Mostrando a versão de ${quando}.`:'');
+  if(!AG.em)return'Conectando ao Google Agenda…';
+  const n=AG.evs.filter(e=>!e.dia&&e.fim>Date.now()).length;return`Conectada ao Google Agenda · atualizada às ${quando} · ${n} compromisso${n===1?'':'s'} nos próximos dias. Atualiza sozinha a cada 5 minutos.`}
+function agChave(){try{const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return uid()+uid()+uid()+uid()}}
 
 /* planejamento automático */
 function sched(k){
@@ -576,6 +615,7 @@ function sched(k){
   const frame=bs.filter(b=>toH(b.fim)-toH(b.ini)>=4).sort((a,b)=>(toH(b.fim)-toH(b.ini))-(toH(a.fim)-toH(a.ini)))[0];
   const ei=frame?toH(frame.ini):7.5,ef=frame?toH(frame.fim):17+1/3;
   const fixed=bs.filter(b=>b!==frame).map(b=>({type:/almo|pausa|lanche/i.test(b.titulo)||b.tipo==='pausa'?'pausa':'fixo',a:toH(b.ini),b:toH(b.fim),titulo:b.titulo,fixo:true}));
+  for(const x of agDia(k))fixed.push({type:'fixo',a:x.a,b:x.b,titulo:x.e.t,fixo:true,gcal:x.e});
   const pi=toH(R.remedio)+(+R.inicio||0)/60,al=toH(R.almoco),af=toH(R.almocoFim),pfRaw=pi+(+R.pico||0)/60,pf=al>pi?Math.min(pfRaw,al):pfRaw;
   const pers=[{k:'manha',n:'Aquecimento',d:'começo do dia, tarefas leves',a:ei,b:Math.min(pi,al)},{k:'pico',n:'Pico do foco',d:'melhor hora para o que exige concentração',a:Math.max(pi,ei),b:pf},{k:'tarde',n:'Tarde',d:'ritmo mais leve, tarefas práticas',a:Math.max(af,pf),b:ef}].filter(p=>p.b-p.a>0.1);
   const keys=pers.map(p=>p.k),es=E(k),items=[];
@@ -615,9 +655,10 @@ function render(){
   const nowEl=$('#now');let html;
   if(cur){const cat=cur.type==='task'?(cur.t.energia==='leve'?'leve':'foco'):cur.type,pc=Math.min(100,(nh-cur.a)/(cur.b-cur.a)*100);nowEl.className='now c-'+cat;
     const t=cur.t,st=t?(t.passos||[]).find(s=>!s.ok):null;
-    html=`<div class="big">${esc(t?emoOf(t):cur.type==='pausa'?(/almo/i.test(cur.titulo)?'🍽️':'☕'):'📌')}</div><div><p class="lab">AGORA${t&&cur.over?' · passou do horário previsto':''}</p><div class="ti">${esc(t?t.titulo:cur.titulo)}</div><div class="when">até ${fH(cur.b)} · faltam ${dur((cur.b-nh)*60)}${next?` · depois: ${esc(next.type==='task'?next.t.titulo:next.titulo)}`:''}</div><div class="bar"><i style="width:${pc}%"></i></div>${st?`<p class="tip"><b>Próximo passo:</b> ${esc(st.t)}</p>`:cur.type==='pausa'?'<p class="tip">Levanta, respira, bebe água. Nada de celular infinito: a pausa acaba no horário.</p>':''}${est?`<p class="tip">${esc(es.e)} ${esc(es.tip)}</p>`:''}</div>${t?`<div class="btns"><button class="btn" data-pl="${esc(t.id)}">▶ Focar</button><button class="btn ghost" data-ct="${esc(t.id)}">✓ Concluí</button></div>`:'<div></div>'}`;
+    const g=cur.gcal;html=`<div class="big">${esc(t?emoOf(t):cur.type==='pausa'?(/almo/i.test(cur.titulo)?'🍽️':'☕'):g?'📅':'📌')}</div><div><p class="lab">AGORA${t&&cur.over?' · passou do horário previsto':''}</p><div class="ti">${esc(t?t.titulo:cur.titulo)}</div><div class="when">até ${fH(cur.b)} · faltam ${dur((cur.b-nh)*60)}${next?` · depois: ${esc(next.type==='task'?next.t.titulo:next.titulo)}`:''}</div><div class="bar"><i style="width:${pc}%"></i></div>${st?`<p class="tip"><b>Próximo passo:</b> ${esc(st.t)}</p>`:cur.type==='pausa'?'<p class="tip">Levanta, respira, bebe água. Nada de celular infinito: a pausa acaba no horário.</p>':g?`<p class="tip">Compromisso do Google Agenda${g.local&&!/^https?:/.test(g.local)?' · '+esc(g.local):''}.</p>`:''}${est?`<p class="tip">${esc(es.e)} ${esc(es.tip)}</p>`:''}</div>${t?`<div class="btns"><button class="btn" data-pl="${esc(t.id)}">▶ Focar</button><button class="btn ghost" data-ct="${esc(t.id)}">✓ Concluí</button></div>`:g&&g.meet?`<div class="btns"><a class="btn" href="${esc(g.meet)}" target="_blank" rel="noopener">Entrar na reunião</a></div>`:'<div></div>'}`;
   }else{nowEl.className='now c-pausa';
-    html=`<div class="big">${next?'⏭️':'🌙'}</div><div><p class="lab">AGORA</p><div class="ti">${next?`Próximo: ${esc(next.type==='task'?next.t.titulo:next.titulo)}`:nh<sc.ef?'Nada planejado agora':'Dia de trabalho encerrado'}</div><div class="when">${next?`às ${fH(next.a)}, em ${dur((next.a-nh)*60)}`:nh<sc.ef?'Leve uma tarefa da caixa para o dia, ou peça ajuda à IA.':'Descansar também é parte da rotina.'}</div>${est?`<p class="tip">${esc(es.e)} ${esc(es.tip)}</p>`:'<p class="tip">Marque como você está agora e eu ajusto o dia.</p>'}</div><div></div>`;}
+    const ca=owner&&nh>=sc.ei&&nh<sc.ef?andFora(k).find(t=>t.foco!==k):null;
+    html=`<div class="big">${next?'⏭️':'🌙'}</div><div><p class="lab">AGORA</p><div class="ti">${next?`Próximo: ${esc(next.type==='task'?next.t.titulo:next.titulo)}`:nh<sc.ef?'Nada planejado agora':'Dia de trabalho encerrado'}</div><div class="when">${next?`às ${fH(next.a)}, em ${dur((next.a-nh)*60)}`:nh<sc.ef?'Leve uma tarefa da caixa para o dia, ou peça ajuda à IA.':'Descansar também é parte da rotina.'}</div>${ca?`<p class="tip">▶ Em andamento: <b>${esc(ca.titulo)}</b>. Que tal avançar ${esc(dur(es.min))} nela agora?</p>`:''}${est?`<p class="tip">${esc(es.e)} ${esc(es.tip)}</p>`:'<p class="tip">Marque como você está agora e eu ajusto o dia.</p>'}</div>${ca?`<div class="btns"><button class="btn" data-pl="${esc(ca.id)}">▶ Focar</button></div>`:'<div></div>'}`;}
   nowEl.innerHTML=html;
 
   /* abas de dias */
@@ -628,7 +669,8 @@ function render(){
   /* linha do dia */
   const sp=planDay===k?sc:sched(planDay),isT=planDay===k;
   const tasks=sp.items.filter(i=>i.type==='task'),need=tasks.filter(i=>!i.t.feita).reduce((s,i)=>s+(+i.t.min||30),0);
-  const avail=sp.pers.reduce((s,p)=>s+Math.max(0,p.b-(isT?Math.max(p.a,nh):p.a))*60,0);
+  const ocup=(a,b)=>sp.items.filter(i=>i.gcal).reduce((s,i)=>s+Math.max(0,Math.min(b,i.b)-Math.max(a,i.a))*60,0);
+  const avail=sp.pers.reduce((s,p)=>{const a=isT?Math.max(p.a,nh):p.a;return s+Math.max(0,Math.max(0,p.b-a)*60-(p.b>a?ocup(a,p.b):0))},0);
   const ds=$('#dsum');ds.className='sum'+(need>avail?' warn':'');
   ds.innerHTML=tasks.length?`Planejado: <b>${dur(need)}</b> de <b>${dur(avail)}</b> ${isT?'que ainda restam':'disponíveis'}${need>avail?' · não cabe tudo, tire algo do dia':''} · ${tasks.filter(i=>i.t.feita).length}/${tasks.length} feitas`:'';
   let rows=[];const solo=isT&&es.solo&&!showDay;
@@ -679,9 +721,17 @@ function render(){
   $('#conn').textContent=owner?`Conectada ao GitHub: ${GH_OWNER}/${DATA_REPO} (dados) e ${GH_OWNER}/${SITE_REPO} (acompanhamento).`:'';
   const atr=owner?S.tarefas.filter(t=>!t.feita&&((t.foco&&t.foco<k)||(!t.foco&&t.prazo&&t.prazo>='2000'&&t.prazo<k))):[];
   $('#replan').innerHTML=atr.length&&planDay===k?`<div class="replan">🌷 ${atr.length} demanda${atr.length>1?'s ficaram':' ficou'} de dias anteriores. Sem culpa: <button class="btn" data-replan="1">Trazer para hoje</button><button class="btn ghost" data-view="quadro">Ver no quadro</button></div>`:'';
+  const dt=agDiaTodo(planDay);
+  $('#hjagenda').innerHTML=dt.length?`<div class="hjp">📅 ${esc(dayLabel(planDay))} no Google Agenda: ${dt.map(e=>esc(e.t)).join(' · ')}</div>`:'';
+  const af=owner?andFora(planDay):[];
+  $('#hjand').innerHTML=af.length?`<div class="hjp hja">▶ ${af.length} em andamento fora do plano de ${esc(dayLabel(planDay).toLowerCase())}:${af.slice(0,4).map(t=>`<button class="ch" data-andhj="${esc(t.id)}" title="Trazer para ${esc(dayLabel(planDay).toLowerCase())}">+ ${esc(t.titulo.length>42?t.titulo.slice(0,40)+'…':t.titulo)}</button>`).join('')}${af.length>4?`<button class="ch" data-andall="1">Ver todas</button>`:''}</div>`:'';
+  $('#agst').textContent=agStatus();$('#agbtns').hidden=!agOn();$('#agnl').hidden=!agOn();$('#agnomes').checked=!!(S.gcal&&S.gcal.nomes);
+  const au=$('#agurl');if(document.activeElement!==au)au.value=S.gcal&&S.gcal.url||'';
   if(q)renderBoard();
   novo=null;
 }
+// demandas em andamento (ativas) que não estão no plano do dia k: mais urgentes primeiro
+function andFora(k){return S.tarefas.filter(t=>!t.feita&&t.status==='andamento'&&t.foco!==k).sort((a,b)=>((a.prazo&&a.prazo>='2000'?a.prazo:'9999').localeCompare(b.prazo&&b.prazo>='2000'?b.prazo:'9999'))||(PR[a.prio]??1)-(PR[b.prio]??1))}
 function renderIdeias(){
   const cs=['fixo','leve','foco','pausa'];
   document.querySelectorAll('#itabs button').forEach(b=>b.classList.toggle('on',b.dataset.if===ifil));
@@ -896,6 +946,7 @@ function notificar(title,body){toast(title+(body?' · '+body:''));try{beepN()}ca
 function beepN(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const a=beepN.a||(beepN.a=new C());if(a.state==='suspended')return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=660;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.15,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.35);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.4)}
 function checarAvisos(){if(!owner)return;const k=hoje(),nh=nowH(),sc=sched(k),R=ritmo();let fired={};try{fired=JSON.parse(localStorage.getItem('rotina_fired')||'{}')}catch(e){}if(fired.d!==k)fired={d:k,f:[]};
   const evs=[];for(const i of sc.items){if(i.type==='task'&&!i.t.feita){evs.push({at:i.a-5/60,key:'pre'+i.t.id,t:'Em 5 minutos: '+i.t.titulo,b:'Prepare o que precisa para começar.'});evs.push({at:i.a,key:'ini'+i.t.id,t:'Agora: '+i.t.titulo,b:i.t.min?'Tempo previsto: '+dur(i.t.min):'Toque em ▶ Focar para começar.'})}
+    else if(i.gcal){const gk=i.gcal.id+'@'+Math.round(i.a*60);evs.push({at:i.a-5/60,key:'gpre'+gk,t:'Em 5 minutos: '+i.titulo,b:i.gcal.meet?'Compromisso do Google Agenda. O link da reunião está no app.':'Compromisso do Google Agenda.'});evs.push({at:i.a,key:'gini'+gk,t:'Agora: '+i.titulo,b:'Compromisso do Google Agenda.'})}
     else if(i.type==='pausa'){const al=/almo/i.test(i.titulo);evs.push({at:i.a,key:'pa'+Math.round(i.a*60),t:al?'Hora do almoço 🍽️':i.titulo+' ☕',b:al?'Desligue um pouco. Volta às '+fH(i.b)+'.':'Levanta, bebe água. Volta às '+fH(i.b)+'.'})}}
   const pi=toH(R.remedio)+(+R.inicio||0)/60,pf=Math.min(pi+(+R.pico||0)/60,toH(R.almoco)>pi?toH(R.almoco):99);
   evs.push({at:pi,key:'pico-ini',t:'Seu pico de foco começou 🎯',b:'Melhor hora para a tarefa mais difícil do dia.'});evs.push({at:pf-15/60,key:'pico-fim',t:'O pico de foco termina em 15 minutos',b:'Feche o que está fazendo com calma.'});
@@ -907,7 +958,7 @@ async function ligarAvisos(){if(!('Notification'in window)){toast('Este navegado
 function renderAvisos(){const b=$('#bavisos');if(b){b.textContent=avisos?'🔔 Avisos ligados neste aparelho':'🔕 Ligar avisos neste aparelho';b.classList.toggle('ghost',!avisos)}}
 function itemHtml(i,nh,isT){
   const cur=isT&&nh>=i.a&&nh<i.b,pc=isT?Math.max(0,Math.min(100,(nh-i.a)/(i.b-i.a)*100)):0;
-  if(i.type!=='task'){const al=/almo/i.test(i.titulo);return`<li class="it sm c-${i.type}${cur?' cur':''}" style="--p:${pc}%"><span class="tm">${fH(i.a)}</span><div class="pill"><span class="emo">${i.type==='pausa'?(al?'🍽️':'☕'):'📌'}</span><span class="grow">${esc(i.titulo)} · ${dur((i.b-i.a)*60)}</span></div></li>`}
+  if(i.type!=='task'){const al=/almo/i.test(i.titulo);return`<li class="it sm c-${i.type}${cur?' cur':''}" style="--p:${pc}%"><span class="tm">${fH(i.a)}</span><div class="pill"><span class="emo">${i.type==='pausa'?(al?'🍽️':'☕'):i.gcal?'📅':'📌'}</span><span class="grow"${i.gcal?' title="Google Agenda"':''}>${esc(i.titulo)} · ${dur((i.b-i.a)*60)}</span>${i.gcal&&i.gcal.meet&&owner?`<a class="ch" href="${esc(i.gcal.meet)}" target="_blank" rel="noopener">Entrar</a>`:''}</div></li>`}
   const t=i.t,id=esc(t.id),m=+t.min||30,hpx=Math.max(56,Math.min(170,m*1.1));
   return`<li class="it c-${t.energia==='leve'?'leve':'foco'}${t.feita?' done':''}${cur?' cur':''}${i.over?' over':''}${novo===t.id?' nw':''}" style="--h:${hpx}px;--p:${t.feita?0:pc}%"><span class="tm">${fH(i.a)}</span><div class="pill"><button class="emo" data-em="${id}" aria-label="Trocar ícone">${esc(emoOf(t))}</button><div class="grow">${titleHtml(t)}<div class="meta"><button class="ch" data-ht="${id}" aria-label="Editar horário">🕒 ${fH(i.a)}–${fH(i.b)}${t.hora?' · fixo':''}</button>${t.min||t.hora?'':'<span>(tempo estimado)</span>'}${i.over?'<span class="soon">passa do fim da janela</span>':''}${t.status==='andamento'&&!t.feita?'<span class="soon">▶ em andamento</span>':''}${chips(t)}</div>${editTime===t.id?timeEditor(t,i):''}${expand.has(t.id)?stepsHtml(t):''}</div><div class="acts"><button class="chk${t.feita?' on':''}" data-ct="${id}" aria-label="${t.feita?'Reabrir':'Concluir'}"></button><button class="ico" data-up="${id}" aria-label="Subir">↑</button><button class="ico" data-dn="${id}" aria-label="Descer">↓</button><button class="ico" data-pe="${id}" aria-label="Trocar de janela">⇄</button><button class="ico" data-un="${id}" aria-label="Tirar do dia">↩</button></div></div></li>`;
 }
@@ -927,6 +978,13 @@ async function aiPlan(){} // recurso de IA desativado nesta versão
 $('#fb').addEventListener('submit',e=>{e.preventDefault();const ini=$('#bi').value,fim=$('#bf').value,titulo=$('#bt').value.trim();if(!titulo||!ini||!fim)return;if(toH(fim)<=toH(ini)){toast('O fim precisa ser depois do início.');return}if(!selDays.length){toast('Escolha pelo menos um dia da semana.');return}
   const d={ini,fim,titulo,dias:selDays.slice().sort()};if(editId){const b=S.blocos.find(b=>b.id===editId);if(b)Object.assign(b,d)}else S.blocos.push({id:uid(),...d});resetForm();render();save()});
 $('#bcancel').addEventListener('click',()=>{resetForm();render()});
+$('#fag').addEventListener('submit',e=>{e.preventDefault();if(!owner)return;const v=$('#agurl').value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec(\?.*)?$/.test(v)){toast('Esse endereço não parece da ponte. Ele começa com https://script.google.com/macros/s/ e termina em /exec.');return}
+  const novoUrl=!S.gcal||S.gcal.url!==v;S.gcal={...(S.gcal||{}),url:v,k:(S.gcal&&S.gcal.k)||agChave()};if(novoUrl){AG={evs:[],em:0,erro:''};try{localStorage.removeItem(AGK)}catch(x){}}
+  render();save();agFetch(true).then(()=>toast(AG.erro?'Não consegui ler a agenda ainda. Veja o aviso em Google Agenda.':'Google Agenda conectado. 📅'))});
+$('#agsync').addEventListener('click',()=>{agFetch(true).then(()=>toast(AG.erro?'Não consegui atualizar a agenda agora.':'Agenda atualizada.'))});
+$('#agoff').addEventListener('click',()=>{if(!owner)return;const prev=clone(S.gcal||{});S.gcal={};AG={evs:[],em:0,erro:''};try{localStorage.removeItem(AGK)}catch(x){}render();save();toast('Google Agenda desconectado deste app.',()=>{S.gcal=prev;agFetch(true)})});
+$('#agnomes').addEventListener('change',e=>{if(!owner||!agOn())return;S.gcal={...S.gcal,nomes:e.target.checked};render();save()});
 $('#ft').addEventListener('submit',e=>{e.preventDefault();let titulo=$('#tt').value.trim(),prio='media',prazo='';if(!titulo)return;
   if(/!\s*$/.test(titulo)){prio='alta';titulo=titulo.replace(/!+\s*$/,'').trim()}
   if(/(^|\s)amanh[ãa](\s|$)/i.test(titulo)){prazo=addD(hoje(),1);titulo=titulo.replace(/(^|\s)amanh[ãa](?=\s|$)/i,' ').trim()}else if(/(^|\s)hoje(\s|$)/i.test(titulo)){prazo=hoje();titulo=titulo.replace(/(^|\s)hoje(?=\s|$)/i,' ').trim()}
@@ -1023,6 +1081,8 @@ document.addEventListener('click',e=>{
   else if(d.pp){const x=T(d.pp);if(x){x.prio={alta:'baixa',media:'alta',baixa:'media'}[x.prio]||'media';render();save()}}
   else if(d.ex){expand.has(d.ex)?expand.delete(d.ex):expand.add(d.ex);render();if(expand.has(d.ex)){const f=document.querySelector(`.addstep[data-tid="${CSS.escape(d.ex)}"] input`);f&&f.focus({preventScroll:true})}}
   else if(d.pl){startFoco(d.pl)}
+  else if(d.andhj){const x=T(d.andhj);if(x&&addToDay(x,planDay)){render();save();toast(`Veio para ${dayLabel(planDay).toLowerCase()}. Ela se encaixa sozinha na janela certa.`)}}
+  else if(d.andall){filtro='andamento';render();$('#tabs').scrollIntoView({behavior:'smooth',block:'center'})}
   else if(d.sx){const x=T(d.sx);if(x){x.status=x.status==='andamento'?'iniciar':'andamento';novo=x.id;render();save();toast(x.status==='andamento'?'Movida para Em andamento.':'Voltou para A iniciar.')}}
   else if(d.mon){openMon=openMon===d.mon?'':d.mon;render()}
   else if(d.ct){const x=T(d.ct);if(x){x.feita=!x.feita;x.feitaEm=x.feita?new Date().toISOString():'';if(!x.feita)x.status='andamento';if(x.feita){const k=hoje(),left=S.tarefas.filter(y=>y.foco===k&&!y.feita).length;toast(x.foco===k&&!left?'Plano de hoje concluído! Você merece descansar.':'Feito! Muito bem.',()=>{x.feita=false;x.feitaEm=''})}render();save()}}
@@ -1059,7 +1119,7 @@ async function boot(){
   owner=!!token;document.body.classList.toggle('ro',!owner);$('#viewer').hidden=owner;$('#login').hidden=owner;
   try{
     if(owner){const r=await getFile(DATA_REPO,'dados.json');if(r.missing){S=norm(S);sha=null;base=null;save()}else{S=norm(r.json);base=clone(S);sha=r.sha;etag=r.etag}
-      try{const p=await getFile(SITE_REPO,'publico.json',PUB_BRANCH);pubSha=p.sha||null}catch(e){}
+      try{const p=await getFile(SITE_REPO,'publico.json',PUB_BRANCH);pubSha=p.sha||null;agLast=JSON.stringify(p.json&&Array.isArray(p.json.agenda)?p.json.agenda:[])}catch(e){}
       status('Tudo salvo e sincronizado.');if(typeof gerarRecorrentes==='function'&&gerarRecorrentes())save()}
     else{const r=await getFile(SITE_REPO,'publico.json',PUB_BRANCH);if(r.json){S=fromPub(r.json);etag=r.etag;status('Acompanhando ao vivo · atualizado às '+new Date(r.json.atualizado).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}else status('Ainda não há nada publicado.')}
   }catch(e){
@@ -1067,13 +1127,14 @@ async function boot(){
     else status(navigator.onLine===false?'Sem internet. Conecte-se para carregar a rotina.':'Não consegui carregar agora. Tente recarregar a página.')}
   render();
   setInterval(()=>{if(document.visibilityState==='visible')puxar()},owner?45000:90000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')puxar()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){puxar();agFetch()}});
+  if(owner){agFetch(true);setInterval(()=>{if(document.visibilityState==='visible')agFetch()},60000)}
   window.addEventListener('online',()=>{if(pend)flush()});
 }
 window.addEventListener('beforeunload',e=>{if(pend){flush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-login]');if(!b)return;const v=$('#tokin').value.trim();if(b.dataset.login==='sair'){try{localStorage.removeItem(TK)}catch(x){}location.reload();return}
   if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){toast('Esse token não parece válido. Ele começa com github_pat_.');return}try{localStorage.setItem(TK,v)}catch(x){}location.reload()});
-window.__rotina={get S(){return S},get postId(){return postId},get view(){return view}};
+window.__rotina={get AG(){return AG},agFetch,get S(){return S},get postId(){return postId},get view(){return view}};
 boot();
 }
 </script>

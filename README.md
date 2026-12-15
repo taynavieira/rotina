@@ -42,10 +42,33 @@ Quando o token vencer, o app avisa. É só criar outro e entrar de novo.
 - **Android (Chrome):** menu ⋮ → **Adicionar à tela inicial** ou **Instalar app**.
 - **iPhone (Safari):** botão Compartilhar → **Adicionar à Tela de Início**.
 
+## Google Agenda
+
+Os compromissos do Google Agenda (taynavieira.trackplus@gmail.com e as outras agendas marcadas nela, como feriados) aparecem no **Meu dia**:
+
+- cada reunião entra na linha do dia, em azul, e as tarefas se encaixam em volta dela;
+- o cartão **Agora** mostra a reunião em andamento, com o botão **Entrar na reunião** quando houver link do Meet, Zoom ou Teams;
+- eventos de dia inteiro aparecem numa faixa no topo do dia;
+- o app avisa 5 minutos antes e na hora de cada compromisso;
+- o tempo das reuniões é descontado do "Planejado: X de Y disponíveis".
+
+### Conectar, uma vez só
+
+1. Siga o passo a passo no topo do arquivo [`agenda.gs`](agenda.gs): criar um projeto no Google Apps Script com esse código e implantar como **App da Web** (Executar como: Eu · Quem pode acessar: Qualquer pessoa).
+2. No app, abra **Meu ritmo e compromissos fixos → Google Agenda**, cole o endereço que termina em `/exec` e toque em **Conectar**.
+
+O endereço fica guardado no `rotina-dados` (privado), então vale para todos os aparelhos. O app só lê a agenda e atualiza sozinho a cada 5 minutos. Na primeira conexão o app cria uma chave secreta; depois disso, a ponte só responde para quem tem essa chave. Os compromissos não são gravados no histórico do `rotina-dados`.
+
+Quem acompanha vê só os horários ocupados, com o nome "Compromisso". Para mostrar o nome das reuniões, marque **Mostrar o nome dos compromissos para quem acompanha**.
+
+## Demandas em andamento no Meu dia
+
+As demandas com status **Em andamento** que não estão planejadas para o dia aparecem numa faixa no **Meu dia**. Toque em uma delas para trazê-la para o dia. Quando não há nada planejado no horário, o cartão **Agora** sugere continuar a mais urgente, com o botão **▶ Focar**.
+
 ## Avisos
 
 Em **Ajustes → Avisos**, ou no botão 🔔 do topo, ligue os avisos em cada aparelho. O app avisa:
-- 5 minutos antes e na hora de cada tarefa;
+- 5 minutos antes e na hora de cada tarefa e de cada compromisso do Google Agenda;
 - nas pausas e no almoço;
 - no começo do pico de foco e 15 minutos antes de ele acabar.
 
