@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rotina da Tayná</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ff8a4c">
+<meta name="theme-color" content="#f7f8fa">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm, kind: a visual planner for an ADHD brain (Tiimo-like)
    IDEA a colour-coded visual day: one vertical ribbon of activities sized by time, the "agora" always in front
@@ -336,22 +336,133 @@ a.ch,a.btn{text-decoration:none;display:inline-flex;align-items:center}.agck{dis
 @media(max-width:700px){#cfil{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#cfil>*{flex:none}.ckp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ckp .kpi{padding:8px;border-radius:12px}.ckp .kpi b{font-size:20px}.ckp .kpi span{font-size:11px;line-height:1.2}.ckp .kpi small{display:none}.cday .cadd{display:none}.cday{cursor:pointer}.ctab thead{display:none}.ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}.ctab tr{border-bottom:1px solid var(--line);padding:6px 0}.ctab td{border:0;padding:2px 12px}.cgrid{gap:3px}.cday{min-height:78px;padding:4px;border-radius:10px}.pch{font-size:11px;padding:3px 4px}.pch span{display:none}.cwd{font-size:10px;padding:0}.cnav b{min-width:0;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.it{grid-template-columns:2.9em minmax(0,1fr);gap:6px}.tm{font-size:13px}.pill{flex-wrap:wrap}.pill .acts{width:100%;justify-content:flex-start}}
+/* ===== Tema "tech clean" v2 (dez/2026): branco, laranja Claude + azul bem claro translúcido, movimento sutil ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+ --bg:#f7f8fa;--panel:#ffffff;--ink:#1f1d1a;--mute:#6b6862;--line:#ebe7e2;--soft:#f4f2ef;
+ --sun:#d97757;--hot:#c2613f;--lavink:#b4532f;--acc:#c96442;--acc2:#93c5fd;
+ --c-foco:#fdf1ec;--b-foco:#d97757;--c-leve:#eef6ff;--b-leve:#7fb3f0;--c-pausa:#e8faf2;--b-pausa:#10b981;--c-fixo:#f1f4f9;--b-fixo:#64748b;
+ --grad:linear-gradient(120deg,#c96442 0%,#d97757 40%,#eba783 75%,#a9cdf5 100%);
+ --shadow:0 1px 2px rgba(11,18,32,.04),0 14px 34px -20px rgba(201,100,66,.22)}
+html{background:#f7f8fa}
+body{background:#f7f8fa;color:var(--ink);position:relative}
+/* camada de fundo: grade que desliza devagar + brilhos que flutuam */
+body::before{content:"";position:fixed;inset:-40px;z-index:-2;pointer-events:none;
+ background:linear-gradient(rgba(31,29,26,.035) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(31,29,26,.035) 1px,transparent 1px) 0 0/32px 32px;
+ -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);
+ animation:gridmove 40s linear infinite}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:780px;height:780px;left:-180px;top:-320px;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.30),transparent 60%),radial-gradient(circle at 75% 60%,rgba(217,119,87,.13),transparent 60%);
+ filter:blur(10px);animation:float 26s ease-in-out infinite alternate}
+@keyframes gridmove{to{transform:translate(32px,32px)}}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(55vw,8vh) scale(1.1)}100%{transform:translate(25vw,30vh) scale(.95)}}
+h1{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+h1 span,.grad-t{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:100% 0}}
+h2{letter-spacing:-.015em}
+.card,.kpi,.fcol{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover,.kpi:hover{transform:translateY(-2px);border-color:#f0cdbd;box-shadow:0 1px 2px rgba(11,18,32,.04),0 20px 40px -22px rgba(201,100,66,.35)}
+/* entrada em cascata ao abrir cada tela */
+body.enter .card,body.enter .kpi{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+section .card:nth-child(2),section .kpi:nth-child(2){animation-delay:.05s}
+section .card:nth-child(3),section .kpi:nth-child(3){animation-delay:.1s}
+section .card:nth-child(4),section .kpi:nth-child(4){animation-delay:.15s}
+section .card:nth-child(n+5),section .kpi:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kpi b{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;animation:flow 6s ease-in-out infinite alternate}
+#drawer,#pdrawer{background:#fff;border-left:1px solid var(--line);box-shadow:-24px 0 60px -30px rgba(201,100,66,.3)}
+/* card "agora": borda em degradê girando + varredura de luz */
+.now{position:relative;overflow:hidden;border:1.5px solid transparent;
+ background:linear-gradient(135deg,#fff6f2,#f3f8ff) padding-box,conic-gradient(from var(--ang),#d97757,#f2b89c,#b9d8fb,#d97757) border-box;
+ box-shadow:0 18px 44px -26px rgba(217,119,87,.45);animation:spin 6s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.now::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.now>*{position:relative;z-index:1}
+.bar i{background:var(--grad);background-size:200% 100%;animation:flow 3s ease-in-out infinite alternate;box-shadow:0 0 12px rgba(217,119,87,.4)}
+.btn{background:var(--grad);background-size:160% 100%;color:#fff;box-shadow:0 8px 20px -10px rgba(201,100,66,.6);position:relative;overflow:hidden;transition:background-position .4s,transform .15s,box-shadow .2s}
+.btn:hover{background-position:100% 0;box-shadow:0 10px 26px -10px rgba(217,119,87,.7)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s;pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost,.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost:hover,.ghost:hover{border-color:#e9b49d;color:var(--acc)}
+.btn.ghost::after,.ghost::after{display:none}
+.tab{background:#fff;color:var(--mute);border:1px solid var(--line);transition:all .2s}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#d97757;box-shadow:0 0 0 4px rgba(217,119,87,.16)}
+.cday.hj{border-color:#d97757;box-shadow:0 0 0 3px rgba(217,119,87,.15);animation:halo 3s ease-in-out infinite}
+@keyframes halo{50%{box-shadow:0 0 0 5px rgba(147,197,253,.35)}}
+.kcard,.ccard,.pch{background:#faf9f7;transition:transform .2s,box-shadow .2s}
+.kcard:hover,.ccard:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(201,100,66,.3)}
+/* Navegação */
+.views{border:0;gap:4px;margin-top:18px}
+.views button{border:1px solid transparent;border-radius:12px;font-weight:600;color:var(--mute);margin:0;padding:10px 14px;position:relative;transition:background .2s,color .2s,padding .2s}
+.views button:hover{background:var(--soft);color:var(--ink)}
+.views button.on{color:var(--acc);background:linear-gradient(90deg,rgba(217,119,87,.12),rgba(147,197,253,.12));border-color:#f2d6c9;border-bottom-color:#f2d6c9}
+.views button.on::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 10px rgba(217,119,87,.7)}
+@media(min-width:1100px){
+ body{padding-left:250px}
+ .views{position:fixed;left:16px;top:16px;bottom:16px;width:218px;flex-direction:column;flex-wrap:nowrap;margin:0;padding:76px 12px 16px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--shadow);z-index:12;overflow-y:auto}
+ .views::before{content:"Rotina";position:absolute;top:20px;left:22px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);padding-left:42px;line-height:32px}
+ .views::after{content:"";position:absolute;top:20px;left:22px;width:32px;height:32px;border-radius:10px;background:conic-gradient(from var(--ang),#c96442,#eba783,#b9d8fb,#c96442);box-shadow:0 8px 18px -8px rgba(201,100,66,.6);animation:spin 5s linear infinite}
+ .views button{text-align:left;width:100%}
+ .views button:hover{padding-left:18px}
+ .views .navbell{margin-top:auto}
+}
+@media(max-width:1099px){.views{position:sticky;top:0;z-index:12;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;background:rgba(247,248,250,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.views button{flex:none}
+ .views button.on::before{left:18%;right:18%;top:auto;bottom:2px;width:auto;height:3px}}
+/* ===== Camada "tech" (pesquisa: Linear/Vercel/Stripe) — mono, hairlines, HUD, grade de pontos ===== */
+:root{--mono:"JetBrains Mono","Geist Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;--hair:0 0 0 1px rgba(31,29,26,.07)}
+body::before{background:radial-gradient(rgba(31,29,26,.13) 1px,transparent 1.3px) 0 0/22px 22px}
+@keyframes gridmove{to{transform:translate(22px,22px)}}
+.card,.kpi,.fcol{border-color:transparent;box-shadow:var(--hair),inset 0 1px 0 #fff,0 1px 2px rgba(31,29,26,.04),0 16px 36px -24px rgba(201,100,66,.25)}
+.card:hover,.kpi:hover{border-color:transparent;box-shadow:0 0 0 1px rgba(217,119,87,.35),0 20px 40px -22px rgba(201,100,66,.35)}
+/* números, horários e rótulos em fonte mono */
+.time,.when,.dial b,#mtime,.kpi b,.sub,.cday .dn,#fsub,h2 small{font-family:var(--mono);font-feature-settings:"zero","ss01";letter-spacing:-.01em}
+.sub{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+h2 small{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);font-weight:600;padding:3px 8px;border-radius:6px;background:var(--soft);box-shadow:var(--hair)}
+/* HUD ao vivo acima da saudação */
+.hud{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:var(--hair);backdrop-filter:blur(8px);margin-bottom:12px}
+.hud i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:ping 2.4s ease-out infinite}
+.hud.off i{background:#a8a29e;animation:none}
+.hud .sep{width:1px;height:10px;background:var(--line)}
+.hud b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}80%,100%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+/* botões: primário escuro (estilo ferramenta), laranja só no destaque principal */
+.btn{background:#1f1d1a;background-size:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px -10px rgba(31,29,26,.7)}
+.btn:hover{background:#2b2825;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 3px rgba(217,119,87,.22),0 8px 20px -10px rgba(217,119,87,.7)}
+.now .btn,.btn.ai{background:var(--grad);background-size:160% 100%}
+.now .btn:hover{background-position:100% 0}
+/* timer em estilo instrumento: trilho tracejado + arco com brilho */
+.dial .bg{stroke:#e9e4de;stroke-dasharray:1.5 5.2;stroke-width:7}
+.dial .fg{stroke:url(#dgrad);filter:drop-shadow(0 0 5px rgba(217,119,87,.55))}
+.dial b{font-weight:700;letter-spacing:-.03em}
+/* entradas e listas com hairline */
+input,select,textarea{box-shadow:var(--hair);border-color:transparent}
+.views{box-shadow:var(--hair),0 16px 36px -24px rgba(201,100,66,.25)}
+@media(min-width:1100px){.views{border-color:transparent}}
+.views button{font-size:14px}
+.views button.on{box-shadow:var(--hair)}
+/* Quem prefere menos movimento (configuração do sistema): tudo parado */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="enter">
 <header class="band" style="padding-bottom:0">
   <div class="in">
     <p id="viewer" hidden>Você está acompanhando a rotina da Tayná ao vivo. A página se atualiza sozinha a cada minuto e meio. <button class="more" onclick="document.getElementById('login').scrollIntoView()" type="button">Sou a Tayná</button></p>
     <div class="head">
-      <div><h1 id="greet">Olá, Tayná</h1><p class="sub" id="date"></p></div>
+      <div><div class="hud" id="hud" aria-hidden="true"></div><h1 id="greet">Olá, Tayná</h1><p class="sub" id="date"></p></div>
       <div class="mood" id="mood"></div>
     </div>
-    <nav class="views" aria-label="Telas"><button data-view="hoje" class="on">📅 Meu dia</button><button data-view="quadro">📋 Quadro de demandas</button><button data-view="painel">📊 Painel</button><button data-view="conteudo">🗓️ Conteúdo</button><button data-view="comercial">🤝 Comercial</button><button class="navbell" id="bbell" type="button">🔕 Avisos</button></nav>
+    <nav class="views" aria-label="Telas"><button data-view="hoje" class="on">Meu dia</button><button data-view="quadro">Quadro</button><button data-view="painel">Painel</button><button data-view="conteudo">Conteúdo</button><button data-view="comercial">Comercial</button><button class="navbell" id="bbell" type="button">🔕 Avisos</button></nav>
     <section class="now" id="now"></section>
       <section class="card" id="focard" style="margin-top:14px">
         <h2>Foco <small id="fsub">timer</small></h2>
         <div class="foco">
-          <div class="dial"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="58"/><circle class="fg" id="arc" cx="66" cy="66" r="58"/></svg><b id="clock">25:00</b></div>
+          <div class="dial"><svg viewBox="0 0 132 132"><defs><linearGradient id="dgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c96442"/><stop offset=".6" stop-color="#e8a07f"/><stop offset="1" stop-color="#a9cdf5"/></linearGradient></defs><circle class="bg" cx="66" cy="66" r="58"/><circle class="fg" id="arc" cx="66" cy="66" r="58"/></svg><b id="clock">25:00</b></div>
           <div class="fctl">
             <div class="seg" id="presets"><button data-m="15">15</button><button data-m="25" class="on">25</button><button data-m="50">50</button><button data-m="5">Pausa 5</button></div>
             <select id="ftask" aria-label="Focar em qual tarefa"></select>
@@ -644,7 +755,7 @@ function titleHtml(t){return editTask===t.id?`<input class="edit" id="edt" value
 function render(){
   const now=new Date(),h=now.getHours(),k=hoje(),nh=nowH();
   if(!planDay||planDay<k)planDay=k;
-  $('#greet').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Tayná';
+  $('#greet').innerHTML=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', <span>Tayná</span>';
   $('#date').textContent=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   const est=estado(k);
   $('#mood').innerHTML='<span>Como você está agora?</span>'+Object.entries(EST).map(([key,v])=>`<button class="mo${est===key?' on':''}" data-mo="${key}" aria-pressed="${est===key}">${v.e} ${v.n}</button>`).join('');
@@ -749,6 +860,7 @@ const hhmm=h=>{const m=Math.round(h*60);return`${String(Math.floor(m/60)).padSta
 function timeEditor(t,i){const id=esc(t.id);return`<div class="tedit"><label>Começa<input type="time" id="hti" value="${hhmm(i.a)}"></label><label>Termina<input type="time" id="htf" value="${hhmm(i.b)}"></label><button class="btn" data-hsv="${id}">Salvar horário</button>${t.hora?`<button class="btn ghost" data-hau="${id}">Voltar ao automático</button>`:''}<button class="btn ghost" data-hcx="1">Cancelar</button></div>`}
 const STS={andamento:{n:'Em andamento',c:'#fdab3d'},iniciar:{n:'A iniciar',c:'#a5a7b4'},parado:{n:'Parado',c:'#e2445c'},feito:{n:'Finalizado',c:'#00c875'}};
 const PRC={alta:{n:'Alta',c:'#401694'},media:{n:'Média',c:'#5559df'},baixa:{n:'Baixa',c:'#579bfc'}};
+function entra(){const b=document.body;b.classList.remove('enter');void b.offsetWidth;b.classList.add('enter');clearTimeout(entra.t);entra.t=setTimeout(()=>b.classList.remove('enter'),900)}
 const VIEWS=['hoje','quadro','painel','conteudo','comercial'];let afil='',drawerId=null,view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje',bview='tabela',bq='',collapsed=new Set(),openMonB=null,popFor=null;
 const stK=t=>t.feita?'feito':(STS[t.status]?t.status:'iniciar');
 function setStatus(t,s){if(s==='feito'){if(!t.feita){t.feita=true;t.feitaEm=new Date().toISOString()}}else{t.feita=false;t.feitaEm='';t.status=s}}
@@ -783,7 +895,7 @@ function openPop(btn){const kind=btn.dataset.pick,id=btn.dataset.id,opts=kind===
   pop.innerHTML=opts.map(([k,v])=>`<button data-pv="${k}" style="background:${v.c}">${esc(v.n)}</button>`).join('');pop.hidden=false;
   const r=btn.getBoundingClientRect(),pw=200,ph=pop.offsetHeight||200;pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2))+'px';pop.style.top=(r.bottom+ph+8>innerHeight?Math.max(8,r.top-ph-6):r.bottom+6)+'px';pop.style.width=pw+'px';pop.querySelector('button').focus()}
 function closePop(){$('#pop').hidden=true;popFor=null}
-function setView(v){view=v;try{history.replaceState(null,'',v==='hoje'?location.pathname+location.search:'#'+v)}catch(e){}render();window.scrollTo(0,0)}
+function setView(v){view=v;entra();try{history.replaceState(null,'',v==='hoje'?location.pathname+location.search:'#'+v)}catch(e){}render();window.scrollTo(0,0)}
 const areaOf=t=>S.areas.find(a=>a.id===t.area)||null;
 const linkify=s=>esc(s).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const fdt=s=>{try{return new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
@@ -1137,6 +1249,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-login]');i
 window.__rotina={get AG(){return AG},agFetch,get S(){return S},get postId(){return postId},get view(){return view}};
 boot();
 }
+
+function hud(){const el=document.getElementById('hud');if(!el)return;const d=new Date(),p=n=>String(n).padStart(2,'0');const on=navigator.onLine;el.classList.toggle('off',!on);el.innerHTML=`<i></i>${on?'Ao vivo':'Offline'}<span class="sep"></span>${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()}<span class="sep"></span><b>${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}</b>`}
+hud();setInterval(hud,1000);addEventListener('online',hud);addEventListener('offline',hud);
 </script>
 </body>
 </html>
